@@ -67,7 +67,14 @@
     font-weight: 600;
     color: #333;
   }
-  .entry .date small {
+  .entry .date small.time {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #ff8a80;
+    margin-top: 2px;
+  }
+  .entry .date small.month {
     display: block;
     font-size: 11px;
     font-weight: 400;
@@ -178,11 +185,30 @@
 
   <div class="timeline">
 
-    <!-- ========== 11月28日 新增记录 ========== -->
+    <!-- ========== 11月29日 新增记录 ========== -->
+    <article class="entry">
+      <div class="date-col">
+        <div class="date">29日</div>
+        <small class="month">11月</small>
+        <small class="time">2:30</small>
+        <div class="dot"></div>
+      </div>
+      <div class="card">
+        <p class="text">哈哈哈哈哈哈哈哈震惊吧，这个点，我一觉睡醒了🤣然后我朋友，她疯了，说是刚才还有些想吃的没吃上，所以这会儿又叫了外送……我说我还饱着呢不吃，她把三个盒子一摆说哎呀不小心点多了要不你也吃点吧，我：emmm那好吧😳</p>
+        <p class="text" style="margin-top:8px;">但是……太夸张了……她居然点了两份主食！一份是我们刚才在店里吃过的！我强烈谴责！（悄咪咪的说可不能被她听见了）</p>
+        <div class="media single">
+          <div class="media-item" data-type="img" data-src="IMG_9684.jpeg">
+            <img src="IMG_9684.jpeg" alt="照片">
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 11月28日 记录 ========== -->
     <article class="entry">
       <div class="date-col">
         <div class="date">28日</div>
-        <small>11月</small>
+        <small class="month">11月</small>
         <div class="dot"></div>
       </div>
       <div class="card">
@@ -194,7 +220,7 @@
         </div>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="333.m4a" type="audio/mp4">
-        
+        
       </div>
     </article>
 
@@ -202,18 +228,18 @@
     <article class="entry">
       <div class="date-col">
         <div class="date">27日</div>
-        <small>11月</small>
+        <small class="month">11月</small>
         <div class="dot"></div>
       </div>
       <div class="card">
         <p class="text">🎁</p>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="111.m4a" type="audio/mp4">
-        
+        
         <p class="text">不知道翻译得对不对……（不许笑话我🫣）</p>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="222.m4a" type="audio/mp4">
-        
+        
       </div>
     </article>
 
@@ -256,7 +282,7 @@
     <article class="entry">
       <div class="date-col">
         <div class="date">27日</div>
-        <small>11月</small>
+        <small class="month">11月</small>
         <div class="dot"></div>
       </div>
       <div class="card">
@@ -274,7 +300,7 @@
     <article class="entry">
       <div class="date-col">
         <div class="date">26日</div>
-        <small>11月</small>
+        <small class="month">11月</small>
         <div class="dot"></div>
       </div>
       <div class="card">
@@ -372,6 +398,4 @@
   </script>
 
 </body>
-</html>
-
-       
+        </html>
