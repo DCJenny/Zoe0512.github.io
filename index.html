@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -128,6 +128,26 @@
     pointer-events: none;
   }
 
+  /* ===== 歌词手动滚动窗口 ===== */
+  .lyrics-box {
+    max-height: 240px;
+    overflow-y: auto;
+    background: #f7f7f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+  .lyrics-box .lyric-cn {
+    font-size: 14px;
+    color: #333;
+  }
+  .lyrics-box .lyric-ko {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
   /* ===== 灯箱（点击后弹窗放大 / 播放） ===== */
   .lightbox {
     position: fixed;
@@ -184,6 +204,83 @@
   </div>
 
   <div class="timeline">
+
+    <!-- ========== 11月29日 记录 ========== -->
+    <article class="entry">
+      <div class="date-col">
+        <div class="date">29日</div>
+        <small class="month">11月</small>
+        <div class="dot"></div>
+      </div>
+      <div class="card">
+        <p class="text">盛大的欢聚过后，总会迎来短暂的别离。等到有一天，我们可以从容笑着说再见的时候，就代表我们都笃定，彼此会长久相伴。我相信，那一天一定会到来！</p>
+        <p class="text" style="margin-top:8px;">现在，就让我们👇</p>
+        <div class="media single">
+          <div class="media-item" data-type="img" data-src="q.png">
+            <img src="q.png" alt="照片">
+          </div>
+        </div>
+        <audio controls style="width:100%;margin:8px 0;">
+          <source src="星光降落.MP3" type="audio/mpeg">
+        </audio>
+        <p class="text" style="margin-top:8px;">是我最近很喜欢的一首歌~但是好像有点难唱TT（明明我自己唱的时候听着感觉不错来着，怎么录到手机里就🙉）</p>
+        <p class="text" style="margin-top:8px;">歌词也很合我意，因为和原版有点不太一样，我直接贴在下面吧</p>
+        <div class="lyrics-box">
+          <p class="lyric-cn">星光降落在你的眼底，</p>
+          <p class="lyric-ko">별빛이 네 눈동자에 내려앉아,</p>
+          <p class="lyric-cn">我也顺势跌进你眼睛，</p>
+          <p class="lyric-ko">나도 그대로 네 눈 속에 빠져들어,</p>
+          <p class="lyric-cn">闷热的夏季 甜蜜去了冰，</p>
+          <p class="lyric-ko">무더운 여름, 달콤함은 얼음을 녹이고,</p>
+          <p class="lyric-cn">微风传递温柔的呼吸，</p>
+          <p class="lyric-ko">산들바람이 부드러운 숨결을 전해,</p>
+          <p class="lyric-cn">星星为我寄出匿名信，</p>
+          <p class="lyric-ko">별들이 나에게 익명의 편지를 보내,</p>
+          <p class="lyric-cn">但我想你能猜到谜底，</p>
+          <p class="lyric-ko">하지만 넌 답을 알아맞힐 거야,</p>
+          <p class="lyric-cn">将温馨记忆 折进纸飞机，</p>
+          <p class="lyric-ko">따뜻한 추억을 종이비행기에 접어,</p>
+          <p class="lyric-cn">飞向未来蔚蓝的天际，</p>
+          <p class="lyric-ko">미래의 푸른 하늘 끝으로 날려보내,</p>
+          <p class="lyric-cn">偷听风筝与风的秘密，</p>
+          <p class="lyric-ko">연과 바람의 비밀을 몰래 엿듣고,</p>
+          <p class="lyric-cn">注定海豚与海的奇遇，</p>
+          <p class="lyric-ko">돌고래와 바다의 만남은 정해진 인연이야,</p>
+          <p class="lyric-cn">雨滴在奏鸣 旋律很动听，</p>
+          <p class="lyric-ko">빗방울이 연주하는 선율은 아름답고,</p>
+          <p class="lyric-cn">跟我一起漫游四季，</p>
+          <p class="lyric-ko">나와 함께 사계절을 거닐어,</p>
+          <p class="lyric-cn">梦想的练习题，</p>
+          <p class="lyric-ko">꿈의 연습문제,</p>
+          <p class="lyric-cn">用真心落笔，</p>
+          <p class="lyric-ko">진심으로 글을 적어,</p>
+          <p class="lyric-cn">灿烂的字句 赶走了乌云，</p>
+          <p class="lyric-ko">환한 글자들이 먹구름을 쫓아내고,</p>
+          <p class="lyric-cn">快乐不能轻易放弃，</p>
+          <p class="lyric-ko">행복은 쉽게 포기하면 안 돼,</p>
+          <p class="lyric-cn">星光降落在你的眼底，</p>
+          <p class="lyric-ko">별빛이 네 눈동자에 내려앉아,</p>
+          <p class="lyric-cn">我也顺势跌进你眼睛，</p>
+          <p class="lyric-ko">나도 그대로 네 눈 속에 빠져들어,</p>
+          <p class="lyric-cn">闷热的夏季 甜蜜去了冰，</p>
+          <p class="lyric-ko">무더운 여름, 달콤함은 얼음을 녹이고,</p>
+          <p class="lyric-cn">微风传递温柔的呼吸，</p>
+          <p class="lyric-ko">산들바람이 부드러운 숨결을 전해,</p>
+          <p class="lyric-cn">星星为我寄出匿名信，</p>
+          <p class="lyric-ko">별들이 나에게 익명의 편지를 보내,</p>
+          <p class="lyric-cn">但我想你能猜到谜底，</p>
+          <p class="lyric-ko">하지만 넌 답을 알아맞힐 거야,</p>
+          <p class="lyric-cn">将温馨记忆 折进纸飞机，</p>
+          <p class="lyric-ko">따뜻한 추억을 종이비행기에 접어,</p>
+          <p class="lyric-cn">飞向未来蔚蓝的天际。</p>
+          <p class="lyric-ko">미래의 푸른 하늘 끝으로 날려보내.</p>
+          <p class="lyric-cn">将温馨记忆 折进纸飞机，</p>
+          <p class="lyric-ko">따뜻한 추억을 종이비행기에 접어,</p>
+          <p class="lyric-cn">飞向未来蔚蓝的天际。</p>
+          <p class="lyric-ko">미래의 푸른 하늘 끝으로 날려보내.</p>
+        </div>
+      </div>
+    </article>
 
     <!-- ========== 11月29日 新增记录 ========== -->
     <article class="entry">
