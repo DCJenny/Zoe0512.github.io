@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABOUT ME</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#3b2432;
+  --ink-soft:#74505f;
+  --rose:#c76b88;
+  --rose-deep:#a63f5d;
+  --blush:#f7e3e8;
+  --cream:#fffbf9;
+  --sage:#8a9a71;
+  --line:rgba(84,44,64,.14);
+  --shadow:0 18px 40px -22px rgba(74,32,50,.45);
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --kr:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#f3dde2;
+  overflow-x:hidden;
+  padding:0 0 90px;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== 背景装饰 ===== */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, #ffeef1 0%, rgba(255,238,241,0) 60%),
+    radial-gradient(900px 600px at 92% 4%, #f6dfe8 0%, rgba(246,223,232,0) 62%),
+    radial-gradient(900px 700px at 78% 96%, #f0e4d9 0%, rgba(240,228,217,0) 60%),
+    linear-gradient(160deg,#f8e7ea 0%,#f2d9e0 45%,#efd9d3 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;mix-blend-mode:multiply;
+  animation:drift 18s ease-in-out infinite alternate;}
+.blob.b1{width:420px;height:420px;left:-110px;top:8%;background:#f6c4d2;}
+.blob.b2{width:360px;height:360px;right:-90px;top:26%;background:#e7cfc2;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;left:38%;bottom:-120px;background:#c9d3b5;opacity:.4;animation-delay:-11s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(34px,-40px,0) scale(1.12)}
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(rgba(120,60,85,.5) .7px, transparent .7px);
+  background-size:5px 5px;}
+
+/* ===== 头部 ===== */
+header{
+  position:relative;
+  padding:96px 24px 34px;
+  text-align:center;
+  max-width:1080px;margin:0 auto;
+}
+.overline{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--kr);font-size:12px;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--ink-soft);opacity:0;animation:fadeUp .9s .15s ease forwards;
+}
+.overline::before,.overline::after{content:"";width:26px;height:1px;background:var(--rose);opacity:.6}
+h1{
+  position:relative;display:inline-block;
+  margin:18px 0 14px;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(46px,11vw,104px);
+  letter-spacing:.1em;
+  line-height:1.04;
+  background:linear-gradient(96deg,#8e3352 0%,#c76b88 38%,#b4657f 62%,#8e3352 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 9s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+h1::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:-12px;height:10px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><path d='M2 8 C 60 2, 120 11, 180 5 C 220 1, 260 9, 298 4' stroke='%23c76b88' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") no-repeat center/100% 100%;
+  transform:scaleX(0);transform-origin:left;
+  animation:drawIn .9s .5s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes drawIn{to{transform:scaleX(1)}}
+.sub{
+  margin-top:26px;
+  font-size:13.5px;letter-spacing:.18em;color:var(--ink-soft);
+  opacity:0;animation:fadeUp .9s .4s ease forwards;
+}
+.sub span{font-family:var(--kr);letter-spacing:.24em;font-size:12px;opacity:.85}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== 卡片网格 ===== */
+.grid{
+  max-width:1080px;margin:46px auto 0;padding:0 24px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;
+}
+.card{
+  position:relative;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:8px;
+  min-height:180px;
+  padding:22px 22px 24px;
+  text-align:left;
+  font-family:inherit;color:inherit;
+  background:linear-gradient(158deg,#fffbfa 0%,#fdf2f2 55%,#f8e6ea 100%);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);
+  cursor:pointer;
+  overflow:hidden;
+  opacity:0;transform:translateY(26px);
+  transition:box-shadow .35s ease,border-color .35s ease,background .35s ease;
+  will-change:transform;
+}
+.card.reveal{animation:cardIn .72s cubic-bezier(.2,1.1,.3,1) both}
+.card.shown{opacity:1;transform:none;animation:none}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(220px 160px at var(--mx,50%) var(--my,50%),rgba(199,107,136,.22),transparent 70%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(166,63,93,.4);box-shadow:0 26px 50px -26px rgba(74,32,50,.6),0 0 0 1px rgba(199,107,136,.18)}
+.card:active{transition-duration:.12s}
+.card-no{
+  position:absolute;top:18px;right:20px;
+  font-family:var(--kr);font-size:11px;letter-spacing:.22em;color:rgba(116,80,95,.55);
+}
+.card-dot{
+  position:absolute;top:20px;left:22px;
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(140deg,var(--rose),#e9b7c5);
+  box-shadow:0 0 0 4px rgba(199,107,136,.12);
+  transition:transform .4s cubic-bezier(.2,1.1,.3,1);
+}
+.card:hover .card-dot{transform:scale(1.35) translateY(-1px)}
+.card-key{
+  position:relative;z-index:1;
+  font-family:var(--serif);font-weight:700;font-size:27px;letter-spacing:.06em;line-height:1.2;
+  color:var(--ink);
+}
+.card-key-ko{
+  position:relative;z-index:1;
+  font-family:var(--kr);font-size:13px;letter-spacing:.16em;color:var(--ink-soft);
+  padding-bottom:1px;
+  border-bottom:1px solid rgba(199,107,136,.4);
+}
+.card-go{
+  position:absolute;right:20px;bottom:20px;
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(166,63,93,.32);color:var(--rose-deep);font-size:13px;
+  background:rgba(255,255,255,.6);
+  transform:rotate(0) scale(.9);opacity:.7;
+  transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .35s,background .35s;
+}
+.card:hover .card-go{transform:rotate(45deg) scale(1);opacity:1;background:#fff}
+
+/* 空白（敬请期待）卡 */
+.card.soon{
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 10px,rgba(250,236,239,.45) 10px 20px);
+  border-style:dashed;border-color:rgba(166,63,93,.28);
+  cursor:default;
+  box-shadow:0 10px 26px -22px rgba(74,32,50,.3);
+}
+.card.soon .card-key{color:var(--ink-soft);font-weight:600}
+.card.soon .card-key-ko{color:rgba(116,80,95,.6);border-bottom-color:rgba(116,80,95,.25)}
+.card.soon .card-dot{background:linear-gradient(140deg,#dcc6c6,#e9dcd3);box-shadow:0 0 0 4px rgba(180,140,150,.1)}
+.card.soon:hover{animation:wobble .6s ease}
+@keyframes wobble{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-1.4deg)}
+  75%{transform:rotate(1.4deg)}
+}
+.card.soon::before{display:none}
+
+/* ===== 弹窗 ===== */
+.overlay{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:rgba(48,20,34,.42);
+  -webkit-backdrop-filter:blur(10px) saturate(115%);
+  backdrop-filter:blur(10px) saturate(115%);
+  opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  position:relative;
+  width:min(620px,100%);
+  max-height:min(84vh,760px);
+  display:flex;flex-direction:column;
+  background:linear-gradient(170deg,#fffdfc 0%,#fbf0f1 100%);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:26px;
+  box-shadow:0 40px 90px -36px rgba(40,12,24,.7),0 0 0 1px rgba(199,107,136,.16);
+  overflow:hidden;
+  transform:translateY(26px) scale(.94) rotate(-1.2deg);
+  opacity:0;
+  transition:transform .5s cubic-bezier(.18,1.15,.3,1),opacity .35s ease;
+}
+.overlay.open .modal{transform:translateY(0) scale(1) rotate(0);opacity:1}
+.modal-top{
+  position:relative;
+  padding:30px 30px 18px;
+  border-bottom:1px solid var(--line);
+}
+.modal-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--kr);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);
+}
+.modal-eyebrow i{width:22px;height:1px;background:var(--rose);display:block;font-style:normal}
+.modal-title{
+  margin-top:12px;font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,5vw,34px);letter-spacing:.04em;line-height:1.25;color:var(--ink);
+}
+.modal-title small{display:block;margin-top:6px;font-family:var(--kr);font-weight:400;font-size:13.5px;letter-spacing:.1em;color:var(--ink-soft)}
+.close{
+  position:absolute;top:18px;right:18px;
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(255,255,255,.8);
+  color:var(--rose-deep);font-size:16px;line-height:1;
+  cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,1.2,.3,1),background .3s,color .3s;
+}
+.close:hover{transform:rotate(90deg) scale(1.06);background:var(--rose-deep);color:#fff}
+.close:focus-visible,.trans-btn:focus-visible,.card:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.modal-body{
+  position:relative;
+  flex:1;overflow-y:auto;
+  padding:24px 30px 26px;
+  font-size:15.5px;line-height:1.95;color:#4a2f3c;
+  scrollbar-width:thin;scrollbar-color:rgba(199,107,136,.45) transparent;
+}
+.modal-body::-webkit-scrollbar{width:6px}
+.modal-body::-webkit-scrollbar-thumb{background:rgba(199,107,136,.4);border-radius:99px}
+.modal-body p{margin:0 0 12px}
+.modal-body p:last-child{margin-bottom:0}
+.modal-body .zh p{font-family:var(--sans)}
+.modal-body .ko p{font-family:var(--kr);line-height:2.05}
+.fade-swap{animation:swapIn .45s cubic-bezier(.2,1,.3,1)}
+@keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-foot{
+  padding:14px 30px 22px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,246,247,.9));
+  display:flex;justify-content:center;
+}
+.trans-btn{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:186px;height:50px;padding:0 26px;
+  border:none;border-radius:99px;
+  font-family:var(--kr);font-size:15px;font-weight:500;letter-spacing:.14em;
+  color:#fff7f9;cursor:pointer;
+  background:linear-gradient(120deg,#b2516f 0%,#d07995 50%,#b2516f 100%);
+  background-size:180% 100%;
+  box-shadow:0 14px 26px -14px rgba(166,63,93,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:background-position .6s ease,transform .3s cubic-bezier(.2,1.2,.3,1),box-shadow .3s;
+}
+.trans-btn:hover{background-position:100% 50%;transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(166,63,93,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.trans-btn:active{transform:translateY(0) scale(.98)}
+.trans-btn .ico{
+  font-family:var(--sans);font-size:13px;opacity:.85;
+  transition:transform .5s cubic-bezier(.2,1.4,.3,1);
+}
+.trans-btn.ko .ico{transform:rotate(-8deg)}
+/* 弹窗打开时的星光 */
+.spark{
+  position:fixed;z-index:70;width:6px;height:6px;border-radius:50%;
+  pointer-events:none;
+  animation:sparkFly .9s ease-out forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:.9;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
+}
+/* ===== 页脚 ===== */
+.foot{
+  max-width:1080px;margin:56px auto 0;padding:0 24px;
+  text-align:center;font-family:var(--kr);font-size:11.5px;letter-spacing:.26em;
+  color:rgba(116,80,95,.6);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{min-height:158px;padding:20px}
+  .card-key{font-size:23px}
+  header{padding-top:70px}
+}
+@media (max-width:520px){
+  .grid{gap:13px;padding:0 18px}
+  .card{min-height:140px;border-radius:18px}
+  .card-key{font-size:20px}
+  .card-key-ko{font-size:11.5px;letter-spacing:.1em}
+  .modal-top,.modal-body{padding-left:22px;padding-right:22px}
+  .modal-foot{padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="grain"></div>
+
+<header>
+  <div class="overline">你好，很高兴认识你 · 안녕하세요, 만나서 반가워요</div>
+  <h1>ABOUT ME</h1>
+  <div class="sub">对我好奇的话，请点击以下卡片 <span>· 나한테 궁금한 게 있으면 아래 카드를 눌러줘</span></div>
+</header>
+
+<main class="grid" id="grid" aria-label="线索卡片"></main>
+
+<div class="foot">tap a card to open · 카드를 눌러 열기</div>
+
+<!-- ===== 弹窗 ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <div class="modal-eyebrow"><i></i><span id="mEyebrow">clue 01</span></div>
+      <h2 class="modal-title" id="mTitle">姓名<small id="mTitleKo">이름</small></h2>
+      <button class="close" id="closeBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot">
+      <button class="trans-btn" id="transBtn"><span class="ico">⇄</span><span id="transLabel">번역</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  {
+    zh:"姓名", ko:"이름",
+    zhBody:[
+      "啊哈哈哈哈哈哈这个先保密，以后有机会的话，再说，嘿嘿。",
+      "不过可以透露一下，我有一些玩得好的朋友，都喜欢用我的微信昵称喊我（++0），因为这个昵称和我的真实姓名发音有些相近（在中文里）。"
+    ],
+    koBody:[
+      "아하하하하하 이건 일단 비밀이야. 나중에 기회 되면 알려줄게, 히히.",
+      "그래도 살짝 귀띔하자면, 나랑 친한 친구들은 다들 내 위챗 닉네임으로 날 불러(++0). 이 닉네임이 내 진짜 이름 발음이랑 좀 비슷하거든(중국어에서는)."
+    ]
+  },
+  {
+    zh:"出生日期", ko:"생년월일",
+    zhBody:[
+      "2003 年 5 月 12 日",
+      "（有大致猜到吗？其实之前应该给过提示）"
+    ],
+    koBody:[
+      "2003년 5월 12일",
+      "(대충 짐작했어? 사실 전에 힌트를 줬던 것 같은데)"
+    ]
+  },
+  {
+    zh:"MBTI", ko:"MBTI",
+    zhBody:[
+      "ENFP",
+      "（应该是已知信息）"
+    ],
+    koBody:[
+      "ENFP",
+      "(이미 알고 있는 정보일 거야)"
+    ]
+  },
+  {
+    zh:"喜欢的颜色", ko:"좋아하는 색",
+    zhBody:[
+      "粉色系和绿色系",
+      "（饱和度高的 nonono）"
+    ],
+    koBody:[
+      "핑크 계열이랑 초록 계열",
+      "(채도 높은 건 nonono)"
+    ]
+  },
+  {
+    zh:"喜欢的食物", ko:"좋아하는 음식",
+    zhBody:[
+      "我基本什么都吃，不怎么挑食，也喜欢尝试没有吃过的东西。",
+      "不过出去和朋友聚餐的话，吃的最多的应该是火锅，因为可以在一顿饭里吃到各种各样的食材，会很满足嘿嘿~ 中国有各种各样的火锅哈哈哈，因为国土面积很大嘛，每个地区都有各自的特色的锅底，只要是火锅我都喜欢。",
+      "如果是平时吃饭的话，可能会点重口味的东西比较多，喜欢吃辣的但是又不能太辣；另外就是喜欢巧克力味的一切！"
+    ],
+    koBody:[
+      "나는 웬만한 건 다 먹어서 편식도 잘 안 해, 안 먹어본 것도 도전해 보는 편이야.",
+      "근데 친구들이랑 밥 먹으러 가면 제일 많이 먹는 건 역시 훠궈야. 한 끼에 온갖 재료를 다 먹을 수 있어서 넘 만족스럽거든 히히~ 중국엔 온갖 종류의 훠궈가 있어 하하하, 땅이 넓으니까 지역마다 각자 특색 있는 국물 베이스가 있거든. 훠궈라면 다 좋아해.",
+      "평소에 밥 먹을 때는 좀 자극적인 걸 많이 먹는 편이고, 매운 걸 좋아하지만 너무 매운 건 안 돼. 그리고 초콜릿 맛이면 뭐든 다 좋아해!"
+    ]
+  },
+  {
+    zh:"喜欢 K-pop", ko:"K-pop을 좋아해",
+    zhBody:[
+      "我从小学就开始关注 kpop 了，我想想…… BLACKPINK 是从她们出道开始就喜欢的，现在也还是喜欢，主要是喜欢 ROSÉ（这个应该是已知信息 kkk）。",
+      "然后中间追的男团一直在变，小学时候喜欢 EXO，初中和高中的时候喜欢 BTS，大学时期喜欢 SEVENTEEN（发现追的都是大势团 kkk）。现在没有特别喜欢的男团了哦~~",
+      "不过我之前追星一直很佛系来着，没想着见真人啥的，基本上都是只听听歌看看舞台追追综艺买买专辑周边，演唱会也只有工作之后才开始去；像这样一场接一场地去见面会，还真是第一次，估计之后也不会再有其他人能让我这样子到处飞来飞去的了 ˵＞𖥦＜˵（ROSÉ 应该也可以）。"
+    ],
+    koBody:[
+      "난 초등학교 때부터 K-pop을 챙겨봤어. 생각해 보면…… BLACKPINK는 데뷔 때부터 좋아했고 지금도 좋아해. 주로 ROSÉ를 좋아하지(이건 이미 알고 있는 정보 kkk).",
+      "그 사이에 쫓아다닌 남자 그룹은 계속 바뀌었는데, 초등학교 땐 EXO, 중·고등학교 땐 BTS, 대학 때는 SEVENTEEN이었어(보니까 다 대세 그룹만 쫓아다녔네 kkk). 지금은 특별히 좋아하는 남자 그룹은 없어~~",
+      "근데 나는 원래 덕질을 아주 느긋하게 하는 편이라, 실제로 만나보겠다는 생각은 별로 안 했어. 그냥 노래 듣고 무대 보고 예능 챙겨보고 앨범이랑 굿즈 사는 정도였고, 콘서트도 취업하고 나서야 가기 시작했어. 이렇게 한 무대 또 한 무대 실제로 만나러 다니는 건 진짜 처음이야. 앞으로도 다른 누가 나를 이렇게 여기저기 날아다니게 만들 것 같진 않아 ˵＞𖥦＜˵(ROSÉ 정도는 가능할 것 같아)."
+    ]
+  }
+];
+
+const SOON_COUNT = 5;
+const grid = document.getElementById('grid');
+const overlay = document.getElementById('overlay');
+const modal = document.getElementById('modal');
+const mBody = document.getElementById('mBody');
+const mTitle = document.getElementById('mTitle');
+const mTitleKo = document.getElementById('mTitleKo');
+const mEyebrow = document.getElementById('mEyebrow');
+const transBtn = document.getElementById('transBtn');
+const transLabel = document.getElementById('transLabel');
+const closeBtn = document.getElementById('closeBtn');
+
+let current = null;      // 当前卡片数据
+let showingKo = false;   // 当前是否显示韩文
+let lastFocus = null;
+
+/* ---------- 渲染卡片 ---------- */
+function pad(n){ return String(n).padStart(2,'0'); }
+
+CARDS.forEach((c, i) => {
+  const el = document.createElement('button');
+  el.className = 'card';
+  el.type = 'button';
+  el.setAttribute('aria-label', c.zh + ' / ' + c.ko);
+  el.innerHTML =
+    '<span class="card-no">' + pad(i+1) + '</span>' +
+    '<span class="card-dot"></span>' +
+    '<span class="card-key">' + c.zh + '</span>' +
+    '<span class="card-key-ko">' + c.ko + '</span>' +
+    '<span class="card-go">↗</span>';
+  el.style.animationDelay = (0.18 + i * 0.09) + 's';
+  bindTilt(el);
+  el.addEventListener('click', () => openCard(i, el));
+  grid.appendChild(el);
+});
+
+for (let k = 0; k < SOON_COUNT; k++){
+  const i = CARDS.length + k;
+  const el = document.createElement('div');
+  el.className = 'card soon';
+  el.setAttribute('aria-label', '敬请期待 / 기대해 주세요');
+  el.innerHTML =
+    '<span class="card-no">' + pad(i+1) + '</span>' +
+    '<span class="card-dot"></span>' +
+    '<span class="card-key">敬请期待</span>' +
+    '<span class="card-key-ko">기대해 주세요</span>';
+  el.style.animationDelay = (0.18 + i * 0.09) + 's';
+  bindTilt(el, true);
+  grid.appendChild(el);
+}
+
+/* 依次浮现 */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add('reveal');
+      e.target.addEventListener('animationend', () => {
+        e.target.classList.add('shown');
+      }, { once:true });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+/* 鼠标倾斜 + 跟随光斑 */
+function bindTilt(el, isStatic){
+  el.addEventListener('mousemove', (ev) => {
+    const r = el.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width;
+    const py = (ev.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', (px*100) + '%');
+    el.style.setProperty('--my', (py*100) + '%');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rx = isStatic ? 0 : (py - .5) * -7;
+    const ry = isStatic ? 0 : (px - .5) * 9;
+    el.style.transform = 'translateY(-6px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = '';
+  });
+}
+
+/* ---------- 打开 / 关闭 ---------- */
+function openCard(i, el){
+  current = CARDS[i];
+  showingKo = false;
+  lastFocus = el || null;
+
+  mEyebrow.textContent = 'clue ' + pad(i+1);
+  mTitle.firstChild.nodeValue = current.zh;
+  mTitleKo.textContent = current.ko;
+  renderBody();
+
+  overlay.hidden = false;
+  // 强制 reflow 以触发过渡
+  void overlay.offsetWidth;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  burstSparks(el);
+  setTimeout(() => closeBtn.focus(), 260);
+}
+
+function renderBody(){
+  const list = showingKo ? current.koBody : current.zhBody;
+  mBody.className = 'modal-body';
+  mBody.innerHTML = '<div class="' + (showingKo ? 'ko' : 'zh') + '">' +
+    list.map(t => '<p>' + t + '</p>').join('') + '</div>';
+  mBody.scrollTop = 0;
+  mBody.classList.remove('fade-swap');
+  void mBody.offsetWidth;
+  mBody.classList.add('fade-swap');
+
+  transBtn.classList.toggle('ko', showingKo);
+  transLabel.textContent = showingKo ? '원문' : '번역';
+}
+
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    overlay.hidden = true;
+    current = null;
+  }, 380);
+  if (lastFocus){ lastFocus.focus({ preventScroll:true }); lastFocus = null; }
+}
+
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) closeModal();
+});
+closeBtn.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+});
+
+/* ---------- 翻译按钮 ---------- */
+transBtn.addEventListener('click', () => {
+  showingKo = !showingKo;
+  renderBody();
+});
+
+/* ---------- 星光 ---------- */
+function burstSparks(originEl){
+  const colors = ['#c76b88','#e7bccb','#f2dcc8','#a9b78d','#ffffff'];
+  let x = window.innerWidth / 2, y = window.innerHeight / 2;
+  if (originEl && originEl.getBoundingClientRect){
+    const r = originEl.getBoundingClientRect();
+    x = r.left + r.width / 2;
+    y = r.top + r.height / 2;
+  }
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const a = Math.random() * Math.PI * 2;
+    const d = 60 + Math.random() * 110;
+    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * d - 30).toFixed(0) + 'px');
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.background = colors[i % colors.length];
+    s.style.width = s.style.height = (4 + Math.random() * 5).toFixed(1) + 'px';
+    s.style.animationDelay = (Math.random() * .25).toFixed(2) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1400);
+  }
+}
+</script>
+</body>
+</html>
