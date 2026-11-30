@@ -14,6 +14,66 @@
     padding: 24px 0;
   }
 
+  /* ===== 顶部 ABOUT ME 跳转入口 ===== */
+  .about-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 680px;
+    margin: 0 auto 14px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f2e3e3;
+    box-shadow: 0 4px 18px rgba(255,138,128,.16);
+    position: relative;
+    overflow: hidden;
+    transition: transform .28s cubic-bezier(.2,1.1,.3,1), box-shadow .28s;
+  }
+  .about-link::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg,#ff8a80,#ffb3a7);
+  }
+  .about-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255,138,128,.28);
+  }
+  .about-badge {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #fff;
+    background: linear-gradient(135deg,#ff8a80,#ff9f95);
+    white-space: nowrap;
+  }
+  .about-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+  }
+  .about-text em {
+    display: block;
+    font-style: normal;
+    font-size: 11.5px;
+    color: #999;
+    margin-top: 3px;
+  }
+  .about-arrow {
+    flex: 0 0 auto;
+    color: #ff8a80;
+    font-size: 16px;
+    transition: transform .3s;
+  }
+  .about-link:hover .about-arrow { transform: translate(2px,-2px); }
+
   /* 顶部提示横幅 */
   .notice {
     max-width: 680px;
@@ -193,10 +253,21 @@
     .entry .date-col { flex: 0 0 58px; }
     .entry .date { font-size: 12px; }
     .media.single { max-width: 230px; }
+    .about-text { font-size: 13px; }
+    .about-badge { display: none; }
   }
 </style>
 </head>
 <body>
+
+  <!-- ===== 顶部跳转入口：ABOUT ME ===== -->
+  <a class="about-link" href="./about-me.html" target="_blank" rel="noopener">
+    <span class="about-badge">ABOUT ME</span>
+    <span class="about-text">对我感到好奇吗？
+      <em>나한테 궁금해?</em>
+    </span>
+    <span class="about-arrow">↗</span>
+  </a>
 
   <!-- 顶部提示 -->
   <div class="notice">
@@ -374,7 +445,7 @@
         </div>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="333.m4a" type="audio/mp4">
-        
+        </audio>
       </div>
     </article>
 
@@ -389,11 +460,11 @@
         <p class="text">🎁</p>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="111.m4a" type="audio/mp4">
-        
+        </audio>
         <p class="text">不知道翻译得对不对……（不许笑话我🫣）</p>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="222.m4a" type="audio/mp4">
-        
+        </audio>
       </div>
     </article>
 
@@ -552,4 +623,4 @@
   </script>
 
 </body>
-        </html>
+</html>
