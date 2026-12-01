@@ -282,6 +282,65 @@ h1::after{
   0%{opacity:.9;transform:translate(0,0) scale(1)}
   100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
 }
+/* ===== 弹窗内的媒体缩略图 ===== */
+.m-media{
+  display:grid;gap:8px;margin:16px 0 18px;
+  animation:mediaIn .5s cubic-bezier(.2,1,.3,1);
+}
+@keyframes mediaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m-media.single{grid-template-columns:1fr;justify-items:start}
+.m-media.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thumb{
+  position:relative;display:block;width:100%;padding:0;border:0;
+  border-radius:12px;overflow:hidden;background:#eee3e4;cursor:zoom-in;
+  box-shadow:0 8px 20px -14px rgba(74,32,50,.55);
+  transition:transform .3s cubic-bezier(.2,1.1,.3,1),box-shadow .3s;
+}
+.m-media.single .thumb{max-width:330px;aspect-ratio:4/3}
+.m-media.grid2 .thumb{aspect-ratio:1/1}
+.m-media.wide .thumb{aspect-ratio:16/9;cursor:pointer}
+.m-media.wide .thumb{max-width:100%}
+.thumb:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 16px 30px -16px rgba(74,32,50,.65)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .m-play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:22px;
+}
+.thumb .m-play span{
+  width:50px;height:50px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(58,25,40,.5);
+  border:1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:transform .3s;
+}
+.thumb:hover .m-play span{transform:scale(1.08)}
+.m-cap{font-size:12px;color:rgba(116,80,95,.7);margin:-12px 0 16px;letter-spacing:.05em}
+
+/* ===== 灯箱 ===== */
+.lb{
+  position:fixed;inset:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;
+  padding:30px;
+  background:rgba(30,12,20,.82);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img,.lb video{
+  max-width:92vw;max-height:86vh;border-radius:14px;object-fit:contain;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9);
+  transform:scale(.96);transition:transform .35s cubic-bezier(.2,1.1,.3,1);
+}
+.lb.open img,.lb.open video{transform:scale(1)}
+.lb-close{
+  position:absolute;top:20px;right:22px;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  color:#fff;font-size:16px;cursor:pointer;
+}
+.lb-close:hover{background:rgba(255,255,255,.24)}
+
 /* ===== 页脚 ===== */
 .foot{
   max-width:1080px;margin:56px auto 0;padding:0 24px;
@@ -340,6 +399,13 @@ h1::after{
       <button class="trans-btn" id="transBtn"><span class="ico">⇄</span><span id="transLabel">번역</span></button>
     </div>
   </div>
+</div>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lb" id="lb" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <img id="lbImg" alt="大图" hidden>
+  <video id="lbVid" controls playsinline hidden></video>
 </div>
 
 <script>
@@ -423,6 +489,60 @@ const CARDS = [
     koBody:[
       "이것도 궁금해? 그럼 먼저 내가 대학에서 뭘 공부했는지부터 말할게. 나는 정보관리·정보시스템 전공이야. 찾아보니까 한국에도 비슷한 게 있더라고——경영정보학과(MIS, Management Information Systems)——이게 그거야.",
       "지금은 AI + 고등교육 업계에서 커리큘럼 딜리버리 엔지니어로 일하고 있어. 주로 고객(대학 교수님들)과 각종 회의를 하고, 그다음엔 GPT를 부려서 이것저것 시키고, 프로젝트를 잘 만들어서 고객에게 전달하는 일이야. 대략 이런 느낌이야."
+    ]
+  },
+  {
+    zh:"我的🐰🐰", ko:"내 토끼들",
+    blocks:[
+      { zh:"这个也想介绍一下哈哈！他们叫小灰和小白，没错就是那么草率，我直接拿颜色做名字了。",
+        ko:"이것도 소개하고 싶었어 하하! 이름은 샤오후이(小灰)랑 샤오바이(小白)야. 그래, 이름 짓는 게 딱 그렇게 대충이야, 그냥 색깔로 이름을 지었어." },
+
+      { zh:"其实我养兔兔是有契机的，当时是大四的某一天，因为牙疼，我去医院看牙来着。从医院出来后在等公交的时候，在公交车站台边上看到了一个很显眼的玫红色购物袋，出于好奇我去瞄了一眼，然后就看到👇",
+        ko:"사실 내가 토끼를 키우게 된 데는 계기가 있어. 4학년 때 어느 날, 이가 아파서 병원에 가서 치과 진료를 받았어. 병원에서 나와서 버스를 기다리는데, 정류장 옆에 아주 눈에 띄는 로즈핑크 쇼핑백이 있더라고. 궁금해서 슬쩍 들여다봤더니, 그리고 이걸 봤어👇" },
+      { media:[{type:'img', src:'01.jpg'}], layout:'single' },
+
+      { zh:"当时没怎么思考就决定把它带回去了，因为是看牙的时候遇见的，给它取名叫牙牙。幸好我的室友们也都很喜欢它，那会儿我们都正为毕业论文焦头烂额呢，它的出现真的给我们带来不少慰藉，基本上一天里，它不是在这张桌子上玩，就是在那张桌子上玩。",
+        ko:"그때 별생각 없이 그냥 데려가기로 했어. 치과에 갔다가 만난 거라서 이름은 ‘야야(牙牙)’라고 지었어. 다행히 룸메이트들도 다 좋아해 줬어. 그때 우리 다 졸업논문 때문에 정신이 없었는데, 이 녀석이 나타난 게 정말 큰 위로가 됐어. 하루 종일 이 책상에서 놀다가 저 책상에서 놀다가, 그렇게 지냈어." },
+      { media:[{type:'video', src:'v1.mp4'}], layout:'wide' },
+
+      { zh:"它还陪我吃饭呢",
+        ko:"밥 먹을 때도 나랑 같이 있어 줬어" },
+      { media:[
+          {type:'img', src:'03.jpg'},
+          {type:'img', src:'04.jpg'},
+          {type:'img', src:'05.jpg'},
+          {type:'img', src:'02.jpg'}
+        ], layout:'grid2' },
+
+      { zh:"但是……一周后它就走了，搜了一下，应该是有球虫……其实那天深夜我就发现它状态不太对，去网上搜了之后买了草粉、葡萄糖、电解质，能喂的都喂了，在感觉它恢复了体力和食欲后我才去睡觉，以为会没事的来着……结果第二天一早室友把我叫醒，说它不动了",
+        ko:"근데…… 일주일 뒤에 이 녀석이 떠났어. 찾아보니까 코시디움(球虫) 때문인 것 같아…… 사실 그날 늦은 밤에 상태가 좀 이상한 걸 알아챘고, 인터넷으로 검색해서 건초 가루, 글루코스, 전해질을 사서, 줄 수 있는 건 다 줬어. 체력이랑 식욕이 돌아온 것 같아서 그제야 잠들었는데, 괜찮을 거라고 생각했는데…… 다음 날 아침에 룸메이트가 날 깨워서, 안 움직인다고 했어" },
+
+      { zh:"我们都很伤心，我和另一个室友甚至还哭了，我们都没想到这个突然出现而且仅仅只相处了一周的小家伙，已经在我们心里种下了这么深的种子；我们一起把它埋在了宿舍楼后面的草地里，把它喜欢的磨牙棒和草饼都放进去了。",
+        ko:"우리 다 너무 슬펐고, 나랑 다른 룸메이트 한 명은 울기까지 했어. 갑자기 나타나서 겨우 일주일 같이 지낸 작은 녀석이, 우리 마음에 이렇게 깊게 자리를 잡을 줄은 몰랐어. 우리는 같이 기숙사 뒤쪽 잔디밭에 묻어 줬고, 좋아했던 이갈이용 나무랑 건초 쿠키도 같이 넣어 줬어." },
+
+      { zh:"后面一周还不是两周吧，我们都还是很想它，然后是一个室友在某一天突然说，要不我们再去买一只吧——其实我很早就有这个想法，不过我想着说牙牙刚走我就这样是不是不太好（那什么，有点找替代品的意思，而且本身我就感觉有点对不起牙牙，把它接回来了但是没有照顾好她）。",
+        ko:"그 뒤 일주일인지 이주일인지, 우리는 계속 이 녀석이 보고 싶었어. 그러다 어느 날 룸메이트 한 명이 갑자기, 우리 한 마리 더 사는 거 어때? 하고 말했어——사실 나도 그 생각을 훨씬 전부터 하고 있었는데, 야야가 막 떠난 상황에 그러는 게 좀 아닌 것 같아서(뭐랄까, 대체품을 찾는 것 같고, 애초에 야야한테 미안한 마음도 있었어. 데려왔는데 잘 돌보지 못했으니까)." },
+
+      { zh:"所以就先有了小白，后有了小灰（当时已经不满足于只有一只了哈哈哈，而且觉得两只一起会更好玩）。其实一开始他们有大名，因为忘不掉牙牙，所以想把他们的名字也和牙牙联系上，所以就叫牙膏和牙刷，但是到后面发现还是叫小灰小白比较顺口。这里还有个乌龙，买小白的时候那个店家和我说是男孩，所以我接二胎的时候也特地找了小男孩。结果……当小白再大一点的时候，我们自己从网上搜索了辨认方式，发现它是女孩子……………………………………",
+        ko:"그래서 샤오바이가 먼저, 그다음 샤오후이가 왔어(그때는 이미 한 마리로 만족이 안 됐어 하하하, 두 마리면 더 재밌을 것 같았거든). 사실 처음엔 이 녀석들한테도 진짜 이름이 있었어. 야야를 잊을 수가 없어서 이름도 야야랑 이어지게 하고 싶어서, 치약(牙膏)이랑 칫솔(牙刷)이라고 지었어. 근데 시간이 지나니까 역시 샤오후이, 샤오바이가 더 입에 붙더라고. 여기 웃픈 에피소드도 하나 있어. 샤오바이를 살 때 상점 주인이 남자애라고 했어서, 두 번째 애를 들일 때도 일부러 수컷을 찾았어. 근데…… 샤오바이가 조금 더 자랐을 때, 우리끼리 인터넷으로 구별법을 찾아보고 나서 알게 됐어. 이 녀석은 여자애였어………………………………" },
+
+      { zh:"然后，是的，他俩有了爱情的结晶；这也有个很夸张的事，其实我带小灰去绝育了来着，但是按照小白生育的时间推算，她应该就是在我带小灰去绝育的前一周怀上了……其实我家里人一直在催我带小灰去绝育，但是那会儿刚毕业我忙着找工作，而且天气又热，我看小灰也没怎么发情，就一直拖拖拖，没想到就……不过小小兔们出生的时候，我家里人都很惊喜，而且外公外婆都非常贴心地在照顾他们（明明最开始的时候一直表现出，很担心小白会怀孕的样子）。",
+        ko:"그리고, 그래, 둘이 사랑의 결실을 맺었어. 여기엔 정말 놀라운 일도 있었는데, 사실 샤오후이를 중성화 수술에 데려갔었어. 근데 샤오바이가 출산한 시점으로 따져 보면, 샤오후이를 데려가기 일주일 전쯤에 이미 임신을 했던 것 같아…… 사실 집안에서는 계속 샤오후이 중성화를 하라고 재촉했는데, 그때 막 졸업해서 취업 준비하느라 바빴고, 날씨도 더웠고, 샤오후이가 딱히 발정하는 것 같지도 않아서 계속 미루고 미뤘는데, 설마 그렇게 될 줄이야…… 그래도 아기 토끼들이 태어났을 때 집안 식구들도 다 아주 놀라고 기뻐했고, 외할아버지 외할머니께서도 정말 잘 돌봐 주셨어(처음에는 계속 샤오바이가 임신할까 봐 걱정하는 모습이었는데 말이야)." },
+      { media:[
+          {type:'img', src:'06.jpg'},
+          {type:'img', src:'07.jpg'},
+          {type:'img', src:'08.jpg'},
+          {type:'img', src:'09.jpg'}
+        ], layout:'grid2' },
+
+      { zh:"一个没控制住就说多了，总之就是，没有遇见牙牙的话，我根本没想过要养兔兔。所以这也是一段，很短暂，很酸涩？但是又很奇妙的缘分。",
+        ko:"하나 조절이 안 돼서 말이 길어졌네. 어쨌든, 야야를 만나지 않았더라면 나는 토끼를 키울 생각을 아예 안 했을 거야. 그래서 이건 아주 짧고, 조금 씁쓸한? 그래도 참 신기한 인연이야." },
+
+      { zh:"BTW 其实我一直以来想养的是狗狗，最喜欢的是萨摩耶（金毛也喜欢），但是感觉养大型犬，需要我有一定条件……如果实在没那个能力的话小型犬也可以，小型犬的话想养雪纳瑞……",
+        ko:"BTW 나는 원래 계속 개를 키우고 싶었어. 제일 좋아하는 건 사모예드(골든 리트리버도 좋아해). 근데 대형견을 키우려면 나한테 일정한 조건이 갖춰져야 할 것 같아…… 정 그럴 형편이 안 되면 소형견도 괜찮아, 소형견이면 슈나우저를 키우고 싶어……" },
+
+      { zh:"好吧，就念叨到这，这篇像是在写作文了，谢谢你看完哈哈哈",
+        ko:"자, 얘기는 여기까지. 이 글은 거의 작문 숙제 같네. 끝까지 읽어 줘서 고마워 하하하" }
     ]
   }
 ];
@@ -530,21 +650,44 @@ function openCard(i, el){
   setTimeout(() => closeBtn.focus(), 260);
 }
 
+/* 媒体缩略图 */
+function mediaHTML(list, layout){
+  const cells = list.map(m => {
+    if (m.type === 'video'){
+      return '<div class="thumb" data-type="video" data-src="' + m.src + '">' +
+        '<video src="' + m.src + '" preload="metadata" muted playsinline></video>' +
+        '<span class="m-play"><span>▶</span></span></div>';
+    }
+    return '<div class="thumb" data-type="img" data-src="' + m.src + '">' +
+      '<img src="' + m.src + '" alt="照片" loading="lazy"></div>';
+  }).join('');
+  return '<div class="m-media ' + (layout || 'grid2') + '">' + cells + '</div>';
+}
+
 function renderBody(){
-  const list = showingKo ? current.koBody : current.zhBody;
+  const ko = showingKo;
+  let html;
+  if (Array.isArray(current.blocks)){
+    html = current.blocks.map(b => {
+      if (b.media) return mediaHTML(b.media, b.layout);
+      return '<p>' + (ko ? b.ko : b.zh) + '</p>';
+    }).join('');
+  } else {
+    html = (ko ? current.koBody : current.zhBody).map(t => '<p>' + t + '</p>').join('');
+  }
   mBody.className = 'modal-body';
-  mBody.innerHTML = '<div class="' + (showingKo ? 'ko' : 'zh') + '">' +
-    list.map(t => '<p>' + t + '</p>').join('') + '</div>';
+  mBody.innerHTML = '<div class="' + (ko ? 'ko' : 'zh') + '">' + html + '</div>';
   mBody.scrollTop = 0;
   mBody.classList.remove('fade-swap');
   void mBody.offsetWidth;
   mBody.classList.add('fade-swap');
 
-  transBtn.classList.toggle('ko', showingKo);
-  transLabel.textContent = showingKo ? '원문' : '번역';
+  transBtn.classList.toggle('ko', ko);
+  transLabel.textContent = ko ? '원문' : '번역';
 }
 
 function closeModal(){
+  closeLightbox(true);
   overlay.classList.remove('open');
   document.body.style.overflow = '';
   setTimeout(() => {
@@ -554,12 +697,60 @@ function closeModal(){
   if (lastFocus){ lastFocus.focus({ preventScroll:true }); lastFocus = null; }
 }
 
+/* ---------- 灯箱：缩略图放大 / 视频播放 ---------- */
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+const lbVid = document.getElementById('lbVid');
+
+function openLightbox(type, src){
+  if (type === 'video'){
+    lbImg.hidden = true;
+    lbImg.removeAttribute('src');
+    lbVid.hidden = false;
+    lbVid.src = src;
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.pause();
+    lbVid.removeAttribute('src');
+    lbVid.hidden = true;
+    lbImg.hidden = false;
+    lbImg.src = src;
+  }
+  lb.hidden = false;
+  void lb.offsetWidth;
+  lb.classList.add('open');
+}
+
+function closeLightbox(immediate){
+  if (lb.hidden) return;
+  lb.classList.remove('open');
+  lbVid.pause();
+  lbVid.removeAttribute('src');
+  lbImg.removeAttribute('src');
+  const done = () => { lb.hidden = true; };
+  if (immediate) done();
+  else setTimeout(done, 300);
+}
+
+document.getElementById('lbClose').addEventListener('click', () => closeLightbox(false));
+lb.addEventListener('click', e => {
+  if (e.target === lb) closeLightbox(false);
+});
+
+mBody.addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (!t) return;
+  openLightbox(t.dataset.type, t.dataset.src);
+});
+
 overlay.addEventListener('click', (e) => {
   if (e.target === overlay) closeModal();
 });
 closeBtn.addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  if (e.key !== 'Escape') return;
+  if (!lb.hidden && lb.classList.contains('open')) { closeLightbox(false); return; }
+  if (overlay.classList.contains('open')) closeModal();
 });
 
 /* ---------- 翻译按钮 ---------- */
