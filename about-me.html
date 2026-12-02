@@ -55,10 +55,33 @@ body{
 /* ===== 头部 ===== */
 header{
   position:relative;
-  padding:96px 24px 34px;
+  padding:30px 24px 34px;
   text-align:center;
   max-width:1080px;margin:0 auto;
 }
+.back-row{
+  display:flex;justify-content:flex-start;
+  margin:0 0 26px;
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 17px 9px 14px;
+  border-radius:99px;
+  font-size:12.5px;letter-spacing:.08em;
+  color:var(--ink-soft);text-decoration:none;
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  box-shadow:0 8px 20px -16px rgba(74,32,50,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:transform .3s cubic-bezier(.2,1.2,.3,1),color .3s,background .3s,box-shadow .3s;
+}
+.back .arr{font-size:13px;transition:transform .3s}
+.back:hover{
+  transform:translateX(-3px);color:var(--rose-deep);background:#fff;
+  box-shadow:0 12px 24px -16px rgba(166,63,93,.75);
+}
+.back:hover .arr{transform:translateX(-2px)}
+.back em{font-style:normal;font-family:var(--kr);font-size:11.5px;opacity:.8;letter-spacing:.12em}
 .overline{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--kr);font-size:12px;letter-spacing:.36em;text-transform:uppercase;
@@ -377,6 +400,9 @@ h1::after{
 <div class="grain"></div>
 
 <header>
+  <div class="back-row">
+    <a class="back" href="./index.html"><span class="arr">←</span>返回 <em>돌아가기</em></a>
+  </div>
   <div class="overline">你好，很高兴认识你 · 안녕하세요, 만나서 반가워요</div>
   <h1>ABOUT ME</h1>
   <div class="sub">对我好奇的话，请点击以下卡片 <span>· 나한테 궁금한 게 있으면 아래 카드를 눌러줘</span></div>
@@ -543,6 +569,26 @@ const CARDS = [
 
       { zh:"好吧，就念叨到这，这篇像是在写作文了，谢谢你看完哈哈哈",
         ko:"자, 얘기는 여기까지. 이 글은 거의 작문 숙제 같네. 끝까지 읽어 줘서 고마워 하하하" }
+    ]
+  },
+  {
+    zh:"喜欢的电影", ko:"좋아하는 영화",
+    blocks:[
+      { zh:"最喜欢特效大片，能给人强烈的视觉冲击的，所以就是科幻片、奇幻片、灾难片、丧尸片这种；然后就是动作片、犯罪悬疑片以及动画电影，好像什么都看哈哈哈~ 剧情线精彩的剧情片也看。",
+        ko:"나는 스펙터클한 영화를 제일 좋아해. 강한 시각적 충격을 주는 그런 거 말이야. 그래서 SF, 판타지, 재난, 좀비 영화 이런 쪽이고, 그다음엔 액션, 범죄 미스터리, 그리고 애니메이션 영화도 좋아해. 웬만한 건 다 보는 것 같아 하하하~ 스토리라인이 탄탄한 드라마 영화도 봐." },
+
+      { zh:"《挽救计划》我也超喜欢！当时去电影院看了两遍，然后有朋友来我家玩的时候又和她一起用投影仪看了一遍。哦对，看完电影后我还买了原著！因为好像刷到原著有好多电影没拍出来的很可爱的情节哈哈哈，不过我还没翻开来看过…………",
+        ko:"『구조 계획(挽救计划)』도 정말 좋아해! 그때 극장에서 두 번 봤고, 나중에 친구가 우리 집에 놀러 왔을 때 또 같이 프로젝터로 한 번 더 봤어. 아 맞다, 영화 보고 나서 원작 책도 샀어! 원작에는 영화에 안 담긴 귀여운 장면이 많다는 글을 봤거든 하하하. 근데 아직 펼쳐 보지는 않았어…………" },
+      { media:[{type:'img', src:'wj.jpg'}], layout:'single' },
+
+      { zh:"然后今年另一部印象比较深的就是《F1 狂飙飞车》了，好像也是去电影院看了两遍。",
+        ko:"그리고 올해 또 인상 깊었던 건 『F1 더 무비(狂飙飞车)』야. 이것도 극장에서 두 번 본 것 같아." },
+
+      { zh:"悬疑片里超喜欢《看不见的客人》《恐怖游轮》《因果报应》，但是这类电影知道结局的话，再看其实就没那么刺激了，所以一般不会二刷。",
+        ko:"미스터리 영화 중에서는 『보이지 않는 손님(看不见的客人)』, 『트라이앵글(恐怖游轮)』, 『마하라자(因果报应)』를 정말 좋아해. 근데 이런 영화는 결말을 아니까 다시 보면 그렇게 자극적이지 않아서, 보통 두 번 보지는 않아." },
+
+      { zh:"剩下我记得我看了不止一遍的就是《泰坦尼克号》《环太平洋 1》《僵尸世界大战》《寻梦环游记》《2012》《侏罗纪世界》和《侏罗纪公园》系列、《千与千寻》《移动迷宫》《超凡蜘蛛侠》系列……应该还有其他的，暂时想到这些。",
+        ko:"나머지 중에 내가 두 번 이상 본 기억이 있는 건 『타이타닉』, 『퍼시픽 림』1, 『월드 워 Z』, 『코코』, 『2012』, 『쥬라기 월드』와 『쥬라기 공원』 시리즈, 『센과 치히로의 행방불명』, 『메이즈 러너』, 『어메이징 스파이더맨』 시리즈…… 아마 더 있을 거야. 지금 떠오르는 건 이 정도." }
     ]
   }
 ];
