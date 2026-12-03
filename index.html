@@ -145,6 +145,7 @@
   /* 右侧卡片 */
   .entry .card {
     flex: 1;
+    position: relative;
     background: #fff;
     border-radius: 16px;
     padding: 16px;
@@ -256,26 +257,34 @@
     .about-text { font-size: 13px; }
     .about-badge { display: none; }
   }
-  /* ===== 翻译按钮 ===== */
+  /* ===== 翻译按钮（圆形，压在卡片右上角） ===== */
   .trans-bar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 6px;
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    z-index: 2;
   }
   .trans-btn {
-    border: none;
-    background: #fff1ee;
-    color: #ff8a80;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #ffe0da;
+    border-radius: 50%;
+    background: #fff;
+    color: #ff7f70;
     font-family: inherit;
     font-size: 11px;
-    line-height: 1.4;
-    padding: 4px 10px;
-    border-radius: 8px;
+    font-weight: 600;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: background .2s, color .2s;
+    box-shadow: 0 2px 8px rgba(255,138,128,.18);
+    transition: background .2s, color .2s, border-color .2s, transform .2s;
   }
-  .trans-btn:hover { background: #ffe3dd; }
-  .trans-btn.on { background: #ff8a80; color: #fff; }
+  .trans-btn:hover { background: #ffe3dd; transform: scale(1.06); }
+  .trans-btn.on { background: #ff8a80; border-color: #ff8a80; color: #fff; }
 
 </style>
 </head>
@@ -305,7 +314,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">我服了，就差10秒钟没打上卡，被扣了一次迟到额度额啊啊啊啊啊啊啊TTTTTTTTTTTTTTT我要工作啦~~~</p>
       </div>
     </article>
@@ -317,7 +326,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">好了，就这样吧，晚安啦！！</p>
       </div>
     </article>
@@ -329,7 +338,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">我要挽回一下形象</p>
         <div class="media single">
           <div class="media-item" data-type="img" data-src="512.jpg">
@@ -346,7 +355,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">但还是怪怪的🫠🫠🫠</p>
       </div>
     </article>
@@ -358,7 +367,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">好像……稍微好点……</p>
         <div class="media single">
           <div class="media-item" data-type="img" data-src="555.jpg">
@@ -375,7 +384,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">等我妙手回春一下☝️</p>
       </div>
     </article>
@@ -387,7 +396,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">苹果木我恨你……</p>
         <img src="s.png" alt="聊天记录" style="display:block;width:220px;max-width:100%;height:auto;margin-top:12px;border-radius:10px;">
       </div>
@@ -400,7 +409,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">我靠救命……怎么拍得我像一百八十斤……那不是我……忘掉她……踢倒凳子的也不是我……</p>
       </div>
     </article>
@@ -413,7 +422,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">早哟~新的一天，我又要开始忙活了＼(￣︶￣)／</p>
         <p class="text" style="margin-top:8px;">突然想到有个有趣的东西得给你们看看哈哈哈哈哈哈哈哈哈哈，是我在去了首尔见面会之后发的微信动态，现在又回去看，感觉真的，好奇特哈哈哈哈哈哈哈哈哈哈哈</p>
         <div class="media grid2">
@@ -452,7 +461,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">骚瑞好像比我想象中还要忙……估计得长时间开防沉迷，正好咱们一起开吧要不☝️☝️我先丢个库存吧，今天很可能会直接晕过去，提前晚安啦！！</p>
         <div class="media single">
           <div class="media-item" data-type="img" data-src="55.jpg">
@@ -469,7 +478,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">哦莫莫莫~~~</p>
         <div class="media grid2">
           <div class="media-item" data-type="img" data-src="hhh.png">
@@ -490,7 +499,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">出现一下下~银杏黄了，很漂亮☺️</p>
         <div class="media grid2">
           <div class="media-item" data-type="img" data-src="11.jpg">
@@ -515,7 +524,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">到公司先磨蹭了半小时，买了咖啡，整理了桌子……现在要开工啦！今天下午和领导有月度会议，事情有点多，白天我就先失联了👉👈自己好好玩哦~🫳🫳🫳</p>
         <div class="media grid2">
           <div class="media-item" data-type="img" data-src="x.jpg">
@@ -537,7 +546,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">对了，顺便说一下，有时候我看上去像消失了（不回消息或者没有动态啥的），是因为我给自己开了防沉迷模式，不是真的消失啦~~我一直都有在关注着哦！！然后就是可能有一段时间没法见面了，我会尽量常来这里玩的！本身我也是个分享欲很强的人，正好就把这里当我的电子树洞好像也不错☝️还有我想着，是不是也该慢慢地，介绍一下自己……呢？这个我再思考思考🤔再说吧再说吧，不急，有的是时间☝️等我有空先把这个秘密基地装修一下，现在太简陋了…………</p>
       </div>
     </article>
@@ -550,7 +559,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">盛大的欢聚过后，总会迎来短暂的别离。等到有一天，我们可以从容笑着说再见的时候，就代表我们都笃定，彼此会长久相伴。我相信，那一天一定会到来！</p>
         <p class="text" style="margin-top:8px;">现在，就让我们👇</p>
         <div class="media single">
@@ -629,7 +638,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">哈哈哈哈哈哈哈哈震惊吧，这个点，我一觉睡醒了🤣然后我朋友，她疯了，说是刚才还有些想吃的没吃上，所以这会儿又叫了外送……我说我还饱着呢不吃，她把三个盒子一摆说哎呀不小心点多了要不你也吃点吧，我：emmm那好吧😳</p>
         <p class="text" style="margin-top:8px;">但是……太夸张了……她居然点了两份主食！一份是我们刚才在店里吃过的！我强烈谴责！（悄咪咪的说可不能被她听见了）</p>
         <div class="media single">
@@ -648,7 +657,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">今天也超帅的🥰</p>
         <div class="media single">
           <div class="media-item" data-type="img" data-src="AD5CF584-FDFB-4D9C-9773-17BF454F8C72.jpeg">
@@ -669,7 +678,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">🎁</p>
         <audio controls style="width:100%;margin:8px 0;">
           <source src="111.m4a" type="audio/mp4">
@@ -688,7 +697,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">我上次也拍了！我现在还在加班中TT，突然来了个紧急的活要处理呃啊</p>
         <div class="media grid2">
           <div class="media-item" data-type="img" data-src="2.jpg">
@@ -708,7 +717,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">我好好吃饭啦！如果这真的是最后一场，那就尽全力好好享受，给这一段篇章留下幸福的尾声吧～～</p>
         <div class="media single">
           <div class="media-item" data-type="img" data-src="1127.jpg">
@@ -726,7 +735,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <p class="text">🎬 小片段</p>
         <div class="media single">
           <div class="media-item" data-type="video" data-src="video(2).mp4">
@@ -745,7 +754,7 @@
         <div class="dot"></div>
       </div>
       <div class="card">
-        <div class="trans-bar"><button class="trans-btn" type="button">한국어</button></div>
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
         <div class="media grid2">
           <div class="media-item" data-type="img" data-src="https://i.ibb.co/7N43WPtv/20261126181410-281-106.jpg">
             <img src="https://i.ibb.co/7N43WPtv/20261126181410-281-106.jpg" alt="照片1">
@@ -892,7 +901,7 @@
             p.textContent = p.dataset.zh;
           }
         });
-        btn.textContent = translated ? '中文' : '한국어';
+        btn.textContent = translated ? '中' : '한';
         btn.classList.toggle('on', translated);
       });
     });
