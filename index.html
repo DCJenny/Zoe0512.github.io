@@ -250,12 +250,19 @@
   .lightbox .next { right: 12px; }
 
   @media (max-width: 480px) {
+    body { padding: 14px 12px; }
     .entry { gap: 10px; }
     .entry .date-col { flex: 0 0 58px; }
     .entry .date { font-size: 12px; }
     .media.single { max-width: 230px; }
     .about-text { font-size: 13px; }
-    .about-badge { display: none; }
+    .about-link { gap: 9px; padding: 12px 13px; }
+    .about-badge {
+      display: inline-block;
+      font-size: 8.5px;
+      letter-spacing: .06em;
+      padding: 5px 6px;
+    }
   }
   /* ===== 翻译按钮（圆形，压在卡片右上角） ===== */
   .trans-bar {
