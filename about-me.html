@@ -353,16 +353,23 @@ h1::after{
   transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
 .car-slide{
-  flex:0 0 62%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+  flex:0 0 62%;aspect-ratio:4/3;min-height:180px;border-radius:14px;overflow:hidden;
   margin-right:-13%;
+  background:linear-gradient(135deg,#f7e8eb,#efd9de);
   box-shadow:0 14px 30px -18px rgba(74,32,50,.6);
   transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,box-shadow .55s ease;
   transform-origin:center center;
   cursor:zoom-in;
   will-change:transform,opacity;
+  position:relative;
+}
+.car-slide::after{
+  content:"图片待上传";
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:rgba(116,80,95,.45);font-size:12px;letter-spacing:.24em;
 }
 .car-slide:last-child{margin-right:0}
-.car-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.car-slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .car-slide.is-center{box-shadow:0 24px 44px -18px rgba(74,32,50,.78)}
 .car-arrow{
   position:absolute;top:44%;transform:translateY(-50%);
@@ -822,7 +829,7 @@ function mediaHTML(list, layout){
     return '<div class="thumb" data-type="img" data-src="' + m.src + '">' +
       '<img src="' + m.src + '" alt="照片" loading="lazy"></div>';
   }).join('');
-  if (list.length === 1 && list[0].type === 'carousel') return cells[0];
+  if (list.length === 1 && list[0].type === 'carousel') return cells;
   return '<div class="m-media ' + (layout || 'grid2') + '">' + cells + '</div>';
 }
 
