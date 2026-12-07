@@ -340,6 +340,54 @@ h1::after{
 .thumb:hover .m-play span{transform:scale(1.08)}
 .m-cap{font-size:12px;color:rgba(116,80,95,.7);margin:-12px 0 16px;letter-spacing:.05em}
 
+/* ===== 轮播（封面流 · 重叠） ===== */
+.carousel{position:relative;margin:18px 0 20px}
+.car-viewport{
+  overflow:hidden;padding:16px 0 12px;
+  perspective:1400px;touch-action:pan-y;cursor:grab;
+}
+.car-viewport.dragging{cursor:grabbing}
+.car-track{
+  display:flex;align-items:center;
+  will-change:transform;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.car-slide{
+  flex:0 0 62%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+  margin-right:-13%;
+  box-shadow:0 14px 30px -18px rgba(74,32,50,.6);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,box-shadow .55s ease;
+  transform-origin:center center;
+  cursor:zoom-in;
+  will-change:transform,opacity;
+}
+.car-slide:last-child{margin-right:0}
+.car-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.car-slide.is-center{box-shadow:0 24px 44px -18px rgba(74,32,50,.78)}
+.car-arrow{
+  position:absolute;top:44%;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.94);
+  color:var(--rose-deep);font-size:18px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;z-index:5;
+  box-shadow:0 6px 16px -8px rgba(74,32,50,.6);
+  transition:transform .25s,background .25s;
+}
+.car-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+.car-arrow.prev{left:2px}
+.car-arrow.next{right:2px}
+.car-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.car-dots button{
+  width:6px;height:6px;border-radius:99px;border:0;padding:0;
+  background:rgba(166,63,93,.25);cursor:pointer;
+  transition:width .3s,background .3s;
+}
+.car-dots button.on{width:18px;background:var(--rose)}
+@media (max-width:520px){
+  .car-slide{flex-basis:74%;margin-right:-15%}
+  .car-arrow{width:30px;height:30px}
+}
+
 /* ===== 灯箱 ===== */
 .lb{
   position:fixed;inset:0;z-index:90;
@@ -610,6 +658,43 @@ const CARDS = [
       { zh:"我有很多奖状滴！但是现在只翻得到这张图",
         ko:"나 상장 엄청 많아! 근데 지금은 이 사진 하나밖에 못 찾겠어" }
     ]
+  },
+  {
+    zh:"一些小习惯", ko:"작은 습관들",
+    blocks:[
+      { zh:"1. 一个人吃饭的时候必须播放视频边看边吃，没有选好这顿饭看什么的话，就不会开动。如果当下有在追的电视剧就会播放这部剧，没有的话，会在 B 站（中国的一个类似 YouTube 的视频网站）找一些美食博主、旅游博主的视频来看。我不怎么刷抖音，比起短视频更喜欢长视频。",
+        ko:"1. 혼자 밥 먹을 때는 반드시 영상을 틀어 놓고 보면서 먹어. 이번 끼니에 뭘 볼지 정하지 못하면 젓가락을 안 들어. 지금 보고 있는 드라마가 있으면 그걸 틀고, 없으면 B站(중국의 YouTube 같은 동영상 사이트)에서 먹방 블로거나 여행 블로거 영상을 찾아봐. 나는 抖音을 거의 안 해서, 숏폼보다 긴 영상을 더 좋아해." },
+
+      { zh:"2. 超喜欢听歌！感觉除了睡觉的时候，还有需要和别人对话的时候，我的两只耳朵很少会有都空闲着的状态——我的人生不能没有 BGM🎶🎶🎶 工作的时候会听（除了开会时）、走路或者坐车的时候会听、做家务的时候听、洗漱的时候也听……歌单里韩文歌、英文歌、中文歌占比差不多吧应该。也很喜欢唱歌，在听歌的时候如果播到我会唱的歌曲，基本上都会跟着哼几句（除了工作的时候），也经常和朋友们约着去 KTV。",
+        ko:"2. 노래 듣는 걸 정말 좋아해! 잠잘 때랑 다른 사람과 대화해야 할 때를 빼고는, 내 두 귀가 다 비어 있는 상태가 거의 없는 것 같아——내 인생에 BGM은 없으면 안 돼🎶🎶🎶 일할 때도 듣고(회의할 때 빼고), 걸어 다니거나 차 타고 갈 때도 듣고, 집안일할 때도, 세수할 때도 들어…… 플레이리스트에서 한국 노래, 영어 노래, 중국 노래 비율이 비슷한 것 같아. 노래 부르는 것도 좋아해서, 듣다가 내가 아는 노래가 나오면 거의 따라 흥얼거려(일할 때 빼고). 친구들이랑 KTV에 가는 것도 자주 있어." }
+    ]
+  },
+  {
+    zh:"极限运动和户外运动", ko:"익스트림·아웃도어",
+    blocks:[
+      { zh:"其实我感兴趣的应该也不算很极限的那种，目前已经尝试过的有潜水、滑雪（之前滑过双板，最近刚开始学单板），这两个都很爱，得持续发展一下嘻嘻~~还有想尝试的有蹦极、滑翔伞、跳伞、冲浪，这些。",
+        ko:"사실 내가 관심 있는 건 막 엄청 익스트림한 건 아닌 것 같아. 지금까지 해본 건 스쿠버다이빙, 스키(전에는 양발 스키를 탔고, 최근에 스노보드를 막 배우기 시작했어)야. 둘 다 너무 좋아해서 계속 해볼 생각이야 히히~~ 앞으로 해보고 싶은 건 번지점프, 패러글라이딩, 스카이다이빙, 서핑 이런 것들." },
+
+      { zh:"既然说到潜水了，我就 po 一些实况图吧，我也就潜过那一次，是今年年初在普吉岛，真的很好玩！！而且我当时在水下适应得很快啊哈哈哈",
+        ko:"김에 다이빙 얘기가 나왔으니 라이브 사진을 좀 올려볼게. 나도 그때 딱 한 번 잠수해 봤어. 올해 초 푸껫에서였는데 정말 재미있었어!! 게다가 그때 물속에 금방 적응했어 하하하" },
+      { media:[{type:'video', src:'qs.mp4'}], layout:'wide' },
+
+      { zh:"户外运动的话，喜欢徒步和露营。",
+        ko:"아웃도어 활동으로는 하이킹이랑 캠핑을 좋아해." },
+
+      { zh:"徒步是去年十月尝试了一条云南那边的线路，是两天一夜的行程，那天晚上是住在山上的小木屋里，我觉得很有趣，而且沿途走的都是那种没有经过建设的、非常原始的道路，这也很新奇，沿途看到的景色也是很原始的，是我的取向。",
+        ko:"하이킹은 작년 10월에 윈난 쪽 코스를 해봤어. 1박 2일 일정이었고, 그날 밤은 산 위 작은 오두막에서 잤어. 정말 재미있었고, 길이 개발되지 않은 아주 원시적인 길이라 신선했어. 길에서 본 풍경도 아주 자연 그대로라 내 취향이었어." },
+      { media:[{type:'carousel', items:[
+          '1273.jpg','1274.jpg','1275.jpg','1276.jpg','1277.jpg',
+          '1278.jpg','1279.jpg','12710.jpg','12711.jpg'
+        ]}], layout:'carousel' },
+
+      { zh:"露营目前还没有尝试过搭帐篷过夜的那种，上面提到的睡在小木屋算吗？可能不太算哈哈哈，不过有尝试过野炊，也就今年六月份和朋友去的，当时因为没有提前做攻略，临时买的木炭，貌似品种没买对，生火生了老半天才生起来…………还有两只小野狗一直在我们周围转悠，当时吃剩的骨头都丢给他们了",
+        ko:"캠핑은 아직 텐트 치고 하룻밤 자는 스타일은 해본 적이 없어. 위에 말한 오두막에서 잔 건 캠핑으로 칠까? 아마 아닐 것 같아 하하하. 그래도 야외 취사는 해봤어. 올해 6월에 친구들이랑 갔는데, 미리 정보를 찾아보지 않고 급하게 숯을 샀더니 종류를 잘못 골랐는지 불 붙이는 데 한참 걸렸어………… 그리고 작은 들개 두 마리가 계속 주변을 맴돌아서, 먹다 남은 뼈다귀를 다 던져줬어." },
+      { media:[{type:'carousel', items:[
+          '12712.jpg','12713.jpg','12714.jpg'
+        ]}], layout:'carousel' }
+    ]
   }
 ];
 
@@ -719,6 +804,16 @@ function openCard(i, el){
 /* 媒体缩略图 */
 function mediaHTML(list, layout){
   const cells = list.map(m => {
+    if (m.type === 'carousel'){
+      const slides = m.items.map(src =>
+        '<div class="car-slide" data-src="' + src + '"><img src="' + src + '" alt="照片" loading="lazy"></div>'
+      ).join('');
+      return '<div class="carousel" data-carousel>' +
+        '<div class="car-viewport"><div class="car-track">' + slides + '</div></div>' +
+        '<button class="car-arrow prev" type="button" aria-label="上一张">‹</button>' +
+        '<button class="car-arrow next" type="button" aria-label="下一张">›</button>' +
+        '<div class="car-dots"></div></div>';
+    }
     if (m.type === 'video'){
       return '<div class="thumb" data-type="video" data-src="' + m.src + '">' +
         '<video src="' + m.src + '" preload="metadata" muted playsinline></video>' +
@@ -727,7 +822,104 @@ function mediaHTML(list, layout){
     return '<div class="thumb" data-type="img" data-src="' + m.src + '">' +
       '<img src="' + m.src + '" alt="照片" loading="lazy"></div>';
   }).join('');
+  if (list.length === 1 && list[0].type === 'carousel') return cells[0];
   return '<div class="m-media ' + (layout || 'grid2') + '">' + cells + '</div>';
+}
+
+/* 轮播初始化：居中放大、两侧倾斜变淡 */
+function initCarousels(root){
+  root.querySelectorAll('.carousel').forEach(car => {
+    const viewport = car.querySelector('.car-viewport');
+    const track = car.querySelector('.car-track');
+    const slides = Array.from(track.querySelectorAll('.car-slide'));
+    const dotsWrap = car.querySelector('.car-dots');
+    let index = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', '第' + (i+1) + '张');
+      d.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function layout(){
+      const vw = viewport.clientWidth;
+      const slideW = slides[0].offsetWidth;
+      const step = slides.length > 1
+        ? slides[1].offsetLeft - slides[0].offsetLeft
+        : slideW;
+      const activeLeft = slides[index].offsetLeft;
+      const x = vw / 2 - (activeLeft + slideW / 2);
+      track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+
+      slides.forEach((s, i) => {
+        const delta = i - index;
+        const ad = Math.abs(delta);
+        const rot = Math.max(-1, Math.min(1, delta)) * -22;
+        const scale = delta === 0 ? 1 : 0.88;
+        s.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale + ')';
+        s.style.opacity = delta === 0 ? '1' : String(1 - Math.min(ad, 2) * 0.28);
+        s.style.zIndex = String(10 - ad);
+        s.classList.toggle('is-center', i === index);
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === index));
+    }
+
+    function go(i){
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      layout();
+    }
+
+    car.querySelector('.prev').addEventListener('click', () => go(index - 1));
+    car.querySelector('.next').addEventListener('click', () => go(index + 1));
+
+    /* 触摸 / 鼠标拖拽切换 */
+    let startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
+    viewport.addEventListener('pointerdown', e => {
+      dragging = true; moved = false; dx = 0;
+      startX = e.clientX; startY = e.clientY;
+      viewport.classList.add('dragging');
+      track.style.transition = 'none';
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dx = e.clientX - startX;
+      if (Math.abs(dx) > 8 || Math.abs(e.clientY - startY) > 8) moved = true;
+      if (moved){
+        const vw = viewport.clientWidth;
+        const slideW = slides[0].offsetWidth;
+        const activeLeft = slides[index].offsetLeft;
+        const baseX = vw / 2 - (activeLeft + slideW / 2);
+        track.style.transform = 'translateX(' + (baseX + dx).toFixed(1) + 'px)';
+      }
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('dragging');
+      track.style.transition = '';
+      if (moved && Math.abs(dx) > 42){
+        go(index + (dx < 0 ? 1 : -1));
+      } else {
+        layout();
+      }
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('pointerleave', endDrag);
+
+    /* 拖拽后不触发点击放大 */
+    viewport.addEventListener('click', e => {
+      if (moved){ e.stopPropagation(); e.preventDefault(); return; }
+      const sl = e.target.closest('.car-slide');
+      if (sl) openLightbox('img', sl.dataset.src);
+    });
+
+    window.addEventListener('resize', layout);
+    requestAnimationFrame(layout);
+  });
 }
 
 function renderBody(){
@@ -743,6 +935,7 @@ function renderBody(){
   }
   mBody.className = 'modal-body';
   mBody.innerHTML = '<div class="' + (ko ? 'ko' : 'zh') + '">' + html + '</div>';
+  initCarousels(mBody);
   mBody.scrollTop = 0;
   mBody.classList.remove('fade-swap');
   void mBody.offsetWidth;
