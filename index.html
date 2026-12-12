@@ -258,6 +258,9 @@
     .media.single { max-width: 230px; }
     .about-text { font-size: 13px; }
     .about-link { gap: 9px; padding: 12px 13px; }
+    .trip-link { gap: 9px; padding: 12px 13px; }
+    .trip-text { font-size: 13px; }
+    .trip-badge { font-size: 8.5px; letter-spacing: .06em; padding: 5px 6px; }
     .about-badge {
       display: inline-block;
       font-size: 8.5px;
@@ -294,6 +297,66 @@
   .trans-btn:hover { background: #ffe3dd; transform: scale(1.06); }
   .trans-btn.on { background: #ff8a80; border-color: #ff8a80; color: #fff; }
 
+  /* ===== 顶部跳转入口：MY TRIP NOTES（呼应 tripnotes 的纸墨色调） ===== */
+  .trip-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 680px;
+    margin: 0 auto 14px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: inherit;
+    background: #faf9f6;
+    border-radius: 16px;
+    border: 1px solid #d9d4c9;
+    box-shadow: 0 4px 18px rgba(17,17,16,.10);
+    position: relative;
+    overflow: hidden;
+    transition: transform .28s cubic-bezier(.2,1.1,.3,1), box-shadow .28s;
+  }
+  .trip-link::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg,#111110,#3b3a37);
+  }
+  .trip-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(17,17,16,.18);
+  }
+  .trip-badge {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #f1efea;
+    background: #111110;
+    white-space: nowrap;
+  }
+  .trip-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111110;
+  }
+  .trip-text em {
+    display: block;
+    font-style: normal;
+    font-size: 11.5px;
+    color: #8b867d;
+    margin-top: 3px;
+  }
+  .trip-arrow {
+    flex: 0 0 auto;
+    color: #111110;
+    font-size: 16px;
+    transition: transform .3s;
+  }
+  .trip-link:hover .trip-arrow { transform: translate(2px,-2px); }
+
 </style>
 </head>
 <body>
@@ -307,12 +370,35 @@
     <span class="about-arrow">↗</span>
   </a>
 
+  <!-- ===== 顶部跳转入口：MY TRIP NOTES ===== -->
+  <a class="trip-link" href="./my-tripnotes.html" target="_blank" rel="noopener">
+    <span class="trip-badge">TRIP NOTES</span>
+    <span class="trip-text">世界这么大，一起去看看
+      <em>세상이 이렇게 넓으니까, 같이 보러 가자</em>
+    </span>
+    <span class="trip-arrow">↗</span>
+  </a>
+
   <!-- 顶部提示 -->
   <div class="notice">
     当前版本做得有些仓促，等我空了再调。本页面不会收集、上传你的任何浏览数据，你的操作不会回传给开发者。
   </div>
 
   <div class="timeline">
+
+    <!-- ========== 12月13日 记录 ========== -->
+    <article class="entry">
+      <div class="date-col">
+        <div class="date">13日</div>
+        <small class="month">12月</small>
+        <div class="dot"></div>
+      </div>
+      <div class="card">
+        <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
+        <p class="text">恭喜解锁新板块！哈哈哈哈哈哈~总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。</p>
+        <p class="text" style="margin-top:8px;">旅游应该算是我最大的爱好了，我从小就经常被家里人带出去玩。现在手上能找到的照片应该都是近两年的，我会抽空慢慢整理慢慢上传~~</p>
+      </div>
+    </article>
 
     <!-- ========== 12月10日 记录 ========== -->
     <article class="entry">
@@ -1183,6 +1269,8 @@
 
     // ===== 每条记录的韩文翻译开关 =====
     const koMap = {
+    "恭喜解锁新板块！哈哈哈哈哈哈~总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。": "새로운 코너 해금 축하해! 하하하하하~ 왠지 사진을 좀 더 올려야 할 것 같아서, 그런데 나는 보통 놀러 갔을 때만 사진을 찍거든. 그래서 아예 이 주제로 한 파트 더 따로 만들었어.",
+    "旅游应该算是我最大的爱好了，我从小就经常被家里人带出去玩。现在手上能找到的照片应该都是近两年的，我会抽空慢慢整理慢慢上传~~": "여행은 아마 내 최대 취미일 거야. 나는 어릴 때부터 가족들이랑 자주 놀러 다녔어. 지금 손에 있는 사진들은 아마 다 최근 2년 것일 텐데, 시간 날 때 천천히 정리해서 천천히 올릴게~~",
     "要不要再给你们透露一点我的粉丝人格？哈哈哈。本来我是想着，掉马甲之后，得把粉丝人格藏得严实一点…… 为什么呢？这么说吧，我到现在都还不敢回去翻自己很早之前在 fromm 都发了些什么………………": "내 팬 인격을 조금 더 보여줄까? ㅋㅋㅋ. 원래는 정체가 들통난 뒤로 팬 인격을 꽁꽁 숨기려고 했어……왜냐면, 솔직히 아직도 아주 오래전 fromm에 내가 뭘 올렸는지 다시 보지도 못하겠어………………",
     "不过今天看到你们发的话，不管是作为粉丝，还是作为某个正在与你们产生奇妙联系的人，我都被触动到了，所以想了想，还是想把我最直接的、第一时间的感受给你们看看~~": "하지만 오늘 너희가 올린 글을 보고, 팬으로서든, 너희와 묘하게 이어져 있는 어떤 사람으로서든, 나 정말 마음이 움직였어. 그래서 고민하다가 가장 직접적이고 첫 순간의 감정을 너희에게 보여주기로 했어~~",
     "虽然喜欢上你们之后，我从来没有怀疑过自己的眼光，但你们还是一次次让我更加确信：我喜欢的，真的是两个很好很好的人😌": "너희를 좋아하게 된 뒤로 내 눈을 의심한 적은 한 번도 없지만, 그래도 너희는 번번이 나를 더 확신시켜 줘: 내가 좋아하는 건 정말 아주아주 좋은 두 사람이라는 걸😌",
