@@ -364,13 +364,37 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;}
   }
+/* ===== 返回键 ===== */
+  .topbar-left{display:flex;align-items:center;gap:10px;min-width:0;}
+  .bar-sep{width:1px;height:14px;background:var(--line);flex:0 0 auto;}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:3px 10px 3px 7px;
+    border:1px solid var(--line);border-radius:999px;
+    color:var(--gray);text-decoration:none;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    transition:all .22s ease;white-space:nowrap;
+  }
+  .back svg{width:13px;height:11px;display:block;}
+  .back:hover{color:var(--ink);border-color:var(--ink);background:rgba(17,17,16,.03);}
+  @media (max-width:430px){
+    .brand{font-size:15px;}
+    .back{padding:2px 8px 2px 6px;}
+  }
 </style>
 </head>
 <body>
 
 <!-- ===== 顶栏 ===== -->
 <header class="topbar">
-  <div class="brand"><i></i><span>My Tripnotes</span></div>
+  <div class="topbar-left">
+    <a class="back" href="index.html" aria-label="Back to home">
+      <svg viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M6 1L1.5 6 6 11M1.5 6h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Back</span>
+    </a>
+    <span class="bar-sep"></span>
+    <div class="brand"><i></i><span>My Tripnotes</span></div>
+  </div>
   <div class="topbar-right">
     <span>Travel Log</span>
   </div>
