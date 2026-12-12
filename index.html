@@ -256,16 +256,14 @@
     .entry .date-col { flex: 0 0 58px; }
     .entry .date { font-size: 12px; }
     .media.single { max-width: 230px; }
-    .about-text { font-size: 13px; }
     .about-link { gap: 9px; padding: 12px 13px; }
-    .trip-link { gap: 9px; padding: 12px 13px; }
-    .trip-text { font-size: 13px; }
-    .trip-badge { font-size: 8.5px; letter-spacing: .06em; padding: 5px 6px; }
+    /* 两个入口卡片在手机端保持一致的字号 */
+    .about-text, .trip-text { font-size: 14px; }
     .about-badge {
       display: inline-block;
-      font-size: 8.5px;
-      letter-spacing: .06em;
-      padding: 5px 6px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      padding: 6px 10px;
     }
   }
   /* ===== 翻译按钮（圆形，压在卡片右上角） ===== */
@@ -348,6 +346,7 @@
     font-size: 11.5px;
     color: #8b867d;
     margin-top: 3px;
+    word-break: keep-all;   /* 韩文只在空格处换行，避免断在词中间 */
   }
   .trip-arrow {
     flex: 0 0 auto;
@@ -357,6 +356,10 @@
   }
   .trip-link:hover .trip-arrow { transform: translate(2px,-2px); }
 
+  /* ===== 手机端：TRIP NOTES 卡片（写在 trip-link 基础样式之后才生效） ===== */
+  @media (max-width: 480px) {
+    .trip-link { gap: 9px; padding: 12px 13px; }
+  }
 </style>
 </head>
 <body>
@@ -374,7 +377,7 @@
   <a class="trip-link" href="./my-tripnotes.html" target="_blank" rel="noopener">
     <span class="trip-badge">TRIP NOTES</span>
     <span class="trip-text">世界这么大，一起去看看
-      <em>세상이 이렇게 넓으니까, 같이 보러 가자</em>
+      <em>세상이 넓으니까, 같이 보러 가자</em>
     </span>
     <span class="trip-arrow">↗</span>
   </a>
@@ -395,7 +398,7 @@
       </div>
       <div class="card">
         <div class="trans-bar"><button class="trans-btn" type="button">한</button></div>
-        <p class="text">恭喜解锁新板块！哈哈哈哈哈哈~总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。</p>
+        <p class="text">恭喜解锁新板块！总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。</p>
         <p class="text" style="margin-top:8px;">旅游应该算是我最大的爱好了，我从小就经常被家里人带出去玩。现在手上能找到的照片应该都是近两年的，我会抽空慢慢整理慢慢上传~~</p>
       </div>
     </article>
@@ -1269,7 +1272,7 @@
 
     // ===== 每条记录的韩文翻译开关 =====
     const koMap = {
-    "恭喜解锁新板块！哈哈哈哈哈哈~总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。": "새로운 코너 해금 축하해! 하하하하하~ 왠지 사진을 좀 더 올려야 할 것 같아서, 그런데 나는 보통 놀러 갔을 때만 사진을 찍거든. 그래서 아예 이 주제로 한 파트 더 따로 만들었어.",
+    "恭喜解锁新板块！总觉得我应该多上传一些照片，不过我一般只有在出去玩的时候才会拍照，所以干脆再单开一趴这个主题的。": "새로운 코너 해금 축하해! 왠지 사진을 좀 더 올려야 할 것 같아서, 그런데 나는 보통 놀러 갔을 때만 사진을 찍거든. 그래서 아예 이 주제로 한 파트 더 따로 만들었어.",
     "旅游应该算是我最大的爱好了，我从小就经常被家里人带出去玩。现在手上能找到的照片应该都是近两年的，我会抽空慢慢整理慢慢上传~~": "여행은 아마 내 최대 취미일 거야. 나는 어릴 때부터 가족들이랑 자주 놀러 다녔어. 지금 손에 있는 사진들은 아마 다 최근 2년 것일 텐데, 시간 날 때 천천히 정리해서 천천히 올릴게~~",
     "要不要再给你们透露一点我的粉丝人格？哈哈哈。本来我是想着，掉马甲之后，得把粉丝人格藏得严实一点…… 为什么呢？这么说吧，我到现在都还不敢回去翻自己很早之前在 fromm 都发了些什么………………": "내 팬 인격을 조금 더 보여줄까? ㅋㅋㅋ. 원래는 정체가 들통난 뒤로 팬 인격을 꽁꽁 숨기려고 했어……왜냐면, 솔직히 아직도 아주 오래전 fromm에 내가 뭘 올렸는지 다시 보지도 못하겠어………………",
     "不过今天看到你们发的话，不管是作为粉丝，还是作为某个正在与你们产生奇妙联系的人，我都被触动到了，所以想了想，还是想把我最直接的、第一时间的感受给你们看看~~": "하지만 오늘 너희가 올린 글을 보고, 팬으로서든, 너희와 묘하게 이어져 있는 어떤 사람으로서든, 나 정말 마음이 움직였어. 그래서 고민하다가 가장 직접적이고 첫 순간의 감정을 너희에게 보여주기로 했어~~",
