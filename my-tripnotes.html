@@ -145,20 +145,13 @@
   .post-head{
     display:flex;align-items:center;gap:11px;
   }
-  .avatar{
-    width:42px;height:42px;border-radius:50%;
-    border:1.5px solid var(--ink);
-    background:var(--paper-2);
-    display:flex;align-items:center;justify-content:center;
-    flex:0 0 auto;overflow:hidden;
-  }
-  .avatar svg{width:24px;height:24px;display:block;}
-  .who{display:flex;flex-direction:column;line-height:1.25;}
-  .who-name{
-    font-size:14.5px;font-weight:700;letter-spacing:.01em;
-  }
-  .who-tag{
-    font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);
+  /* 卡片左上角：国家（中文在上，英文在下） */
+  .post-country{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+  .country-cn{font-size:16px;font-weight:700;letter-spacing:.05em;}
+  .country-en{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--gray);margin-top:3px;
   }
   .post-no{
     margin-left:auto;
@@ -452,21 +445,78 @@
   <!-- ===== 记录流：最新的在最上面，新记录复制整块插到 feed 最上方 ===== -->
   <main class="feed">
 
-    <!-- ====== 记录 002 ====== -->
+    <!-- ====== 记录 003 · 埃及 红海 ====== -->
     <article class="post" data-lang="cn">
       <div class="tape"></div>
 
       <div class="post-head">
-        <div class="avatar">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10.2" stroke="#111110" stroke-width="1.3"/>
-            <path d="M12 5.6l1.6 4.8 4.8 1.6-4.8 1.6L12 18.4l-1.6-4.8L5.6 12l4.8-1.6z"
-                  stroke="#111110" stroke-width="1.1" stroke-linejoin="round"/>
-          </svg>
+        <div class="post-country">
+          <span class="country-cn" data-cn="埃及" data-ko="이집트">埃及</span>
+          <span class="country-en">Egypt</span>
         </div>
-        <div class="who">
-          <span class="who-name">My Tripnotes</span>
-          <span class="who-tag" data-cn="travel log" data-ko="여행 기록">travel log</span>
+        <span class="post-no">no.003</span>
+      </div>
+
+      <p class="post-text">🐠🪸🌊</p>
+
+      <div class="grid g3">
+        <div class="cell" data-src="12151.jpg">
+          <img src="12151.jpg" alt="红海 茅草伞下">
+        </div>
+        <div class="cell" data-src="12152.jpg">
+          <img src="12152.jpg" alt="红海 海边秋千">
+        </div>
+        <div class="cell" data-src="12153.JPG">
+          <img src="12153.JPG" alt="红海 沙滩茅草伞">
+        </div>
+        <div class="cell" data-src="12154.JPG">
+          <img src="12154.JPG" alt="红海 珊瑚岩上的红裙">
+        </div>
+        <div class="cell" data-src="12155.JPG">
+          <img src="12155.JPG" alt="红海 岩石上的红裙">
+        </div>
+        <div class="cell" data-src="12156.JPG">
+          <img src="12156.JPG" alt="红海 礁石与远岸">
+        </div>
+        <div class="cell" data-src="12157.JPG">
+          <img src="12157.JPG" alt="红海 浅滩与沙滩">
+        </div>
+        <div class="cell" data-src="12158.JPG">
+          <img src="12158.JPG" alt="红海 木廊海景">
+        </div>
+        <div class="cell" data-src="12159.JPG">
+          <img src="12159.JPG" alt="红海 浮潜与鱼群">
+        </div>
+      </div>
+
+      <div class="tape t2"></div>
+
+      <div class="post-foot">
+        <span class="loc">
+          <svg viewBox="0 0 12 15" fill="none" aria-hidden="true">
+            <path d="M6 1.2c2.6 0 4.6 2 4.6 4.5C10.6 9 6 13.8 6 13.8S1.4 9 1.4 5.7C1.4 3.2 3.4 1.2 6 1.2z"
+                  stroke="#111110" stroke-width="1.2"/>
+            <circle cx="6" cy="5.6" r="1.6" stroke="#111110" stroke-width="1.1"/>
+          </svg>
+          <span data-cn="红海" data-ko="홍해">红海</span>
+        </span>
+        <span class="dot-sep">/</span>
+        <span class="date">2026.02</span>
+        <button class="lang-switch" aria-label="切换为韩文" aria-pressed="false" title="中 / 한">
+          <span class="on" data-lang-btn="cn">中</span><span data-lang-btn="ko">한</span>
+        </button>
+      </div>
+    </article>
+    <!-- ====== 记录 003 结束 ====== -->
+
+    <!-- ====== 记录 002 · 土耳其 以弗所 / 棉花堡 ====== -->
+    <article class="post" data-lang="cn">
+      <div class="tape"></div>
+
+      <div class="post-head">
+        <div class="post-country">
+          <span class="country-cn" data-cn="土耳其" data-ko="튀르키예">土耳其</span>
+          <span class="country-en">Türkiye</span>
         </div>
         <span class="post-no">no.002</span>
       </div>
@@ -536,21 +586,14 @@
     </article>
     <!-- ====== 记录 002 结束 ====== -->
 
-    <!-- ====== 记录 001 ====== -->
+    <!-- ====== 记录 001 · 土耳其 伊斯坦布尔 ====== -->
     <article class="post" data-lang="cn">
       <div class="tape"></div>
 
       <div class="post-head">
-        <div class="avatar">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10.2" stroke="#111110" stroke-width="1.3"/>
-            <path d="M12 5.6l1.6 4.8 4.8 1.6-4.8 1.6L12 18.4l-1.6-4.8L5.6 12l4.8-1.6z"
-                  stroke="#111110" stroke-width="1.1" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="who">
-          <span class="who-name">My Tripnotes</span>
-          <span class="who-tag" data-cn="travel log" data-ko="여행 기록">travel log</span>
+        <div class="post-country">
+          <span class="country-cn" data-cn="土耳其" data-ko="튀르키예">土耳其</span>
+          <span class="country-en">Türkiye</span>
         </div>
         <span class="post-no">no.001</span>
       </div>
