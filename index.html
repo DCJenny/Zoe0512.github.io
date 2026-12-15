@@ -222,30 +222,30 @@
   @keyframes leafShake{0%,100%{transform:rotate(0);}22%{transform:rotate(-10deg);}55%{transform:rotate(9deg);}80%{transform:rotate(-4deg);}}
 
   /* 预览小卡 */
-  .peek{position:absolute;top:50%;width:236px;transform:translateY(-50%) scale(.94);
+  .peek{position:absolute;top:50%;width:208px;--pk:1;transform:translateY(-50%) scale(.94);
     background:#fffaef;border:1px solid rgba(176,144,104,.5);border-radius:13px;
     padding:9px 11px 10px;text-align:left;
     box-shadow:0 12px 26px rgba(120,90,55,.18),inset 0 1px 0 #fff;
     opacity:0;pointer-events:none;
     transition:opacity .3s ease,transform .3s cubic-bezier(.2,1.1,.3,1);}
-  .node.right .peek{left:54px;transform-origin:left center;}
-  .node.left .peek{right:54px;transform-origin:right center;}
-  .node.on .peek,.node:hover .peek{opacity:1;transform:translateY(-50%) scale(1);pointer-events:auto;cursor:pointer;}
+  .node.right .peek{left:46px;transform-origin:left center;}
+  .node.left .peek{right:46px;transform-origin:right center;}
+  .node.on .peek,.node:hover .peek{opacity:var(--pk,1);transform:translateY(-50%) scale(1);pointer-events:auto;cursor:pointer;}
   .node.on .peek:hover{filter:brightness(1.02);}
-  .peek b{display:block;font-size:14px;font-family:"Gaegu","ZCOOL KuaiLe",sans-serif;
+  .peek b{display:block;font-size:13px;font-family:"Gaegu","ZCOOL KuaiLe",sans-serif;
     letter-spacing:.02em;color:#7d9166;margin-bottom:5px;}
   .peek .pv[data-ko]{font-family:"Gaegu","ZCOOL KuaiLe",sans-serif;font-size:15px;line-height:1.6;}
-  .peek .pv{font-size:13.5px;line-height:1.7;color:#6b6154;
+  .peek .pv{font-size:12.5px;line-height:1.65;color:#6b6154;
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-  .peek .pv.img{position:relative;border-radius:8px;overflow:hidden;background:#efe7d7;line-height:0;
+  .peek .pv.img{position:relative;width:112px;margin:2px auto 0;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#efe7d7;line-height:0;
     -webkit-line-clamp:unset;display:block;}
-  .peek .pv.img img{width:100%;height:78px;object-fit:cover;display:block;}
-  .peek .pv.img.noimg{height:56px;display:flex;align-items:center;justify-content:center;
+  .peek .pv.img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .peek .pv.img.noimg{display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,#f2ead8,#e9dfc9);}
   .peek .pv.img.noimg::after{content:"照片";font-size:10.5px;letter-spacing:.18em;color:#a8997d;}
-  .peek .pv.vid{position:relative;height:76px;border-radius:8px;background:#2a2a24;
+  .peek .pv.vid{position:relative;width:112px;margin:2px auto 0;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#2a2a24;
     display:flex;align-items:center;justify-content:center;}
-  .peek .pv.vid video{width:100%;height:76px;object-fit:cover;display:block;opacity:0;transition:opacity .3s;}
+  .peek .pv.vid video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s;}
   .peek .pv.vid video.ok{opacity:1;}
   .peek .pv .play{color:#fff;font-size:13px;width:26px;height:26px;border-radius:50%;
     background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;}
@@ -402,9 +402,14 @@
     .board .sheet{padding:15px 13px 13px;}
     .node{width:46px;height:48px;}
     .node svg{width:40px;height:46px;}
-    .node .peek{width:190px;left:50% !important;right:auto !important;top:auto;bottom:52px;
+    
+    .node .peek{width:164px;padding:9px 10px 10px;left:50% !important;right:auto !important;top:auto;bottom:52px;
       transform:translate(calc(-50% + var(--dx,0px)),0) scale(.94);transform-origin:center bottom;}
     .node.on .peek,.node:hover .peek{transform:translate(calc(-50% + var(--dx,0px)),0) scale(1);}
+    .peek b{font-size:12.5px;}
+    .peek .pv{font-size:11.5px;line-height:1.55;}
+    .peek .pv.img,.peek .pv.vid{width:92px;}
+    .peek .pv.img.noimg::after{font-size:9.5px;}
     .node.right .peek .arw,.node.left .peek .arw{left:50%;right:auto;margin-left:-5px;top:auto;bottom:-6px;
       transform:rotate(225deg);}
     .hollow{width:94vw;max-height:88vh;}
@@ -966,23 +971,17 @@ function setupTranslate(root, btn){
   if(!texts.length){ btn.style.display = 'none'; return; }
   btn.style.display = '';
   texts.forEach(p => { if(!p.dataset.zh) p.dataset.zh = p.textContent; });
-  btn.classList.remove('on');
-  btn.textContent = '한';
-  btn.onclick = () => {
-    const toKo = !btn.classList.contains('on');
+  const apply = (toKo) => {
     texts.forEach(p => {
-      if(toKo){
-        const k = koMap[p.dataset.zh];
-        p.textContent = (k !== undefined) ? k : p.dataset.zh;
-        if(k !== undefined) p.setAttribute('lang', 'ko'); else p.removeAttribute('lang');
-      } else {
-        p.textContent = p.dataset.zh;
-        p.removeAttribute('lang');
-      }
+      const k = koMap[p.dataset.zh];
+      if(toKo && k !== undefined){ p.textContent = k; p.setAttribute('lang', 'ko'); }
+      else { p.textContent = p.dataset.zh; p.removeAttribute('lang'); }
     });
     btn.classList.toggle('on', toKo);
     btn.textContent = toKo ? '中' : '한';
   };
+  apply(true);                      /* 默认先显示韩文 */
+  btn.onclick = () => apply(!btn.classList.contains('on'));
 }
 
 /* ---------- 灯箱 ---------- */
@@ -1069,13 +1068,16 @@ function peekHTML(e){
   if(media){
     const vid = media.querySelector('video');
     const img = media.querySelector('img');
-    if(vid && vid.getAttribute('src')){
-      body = '<span class="pv vid"><video src="' + vid.getAttribute('src') + '" muted playsinline preload="metadata" ' +
-        'onloadeddata="this.classList.add(\'ok\')" onerror="this.remove()"></video><span class="play">▶</span></span>';
+    const vSrc = (vid && vid.getAttribute('src')) || (media.dataset.type === 'video' ? media.dataset.src : '');
+    const iSrc = (img && img.getAttribute('src')) || (media.dataset.type === 'img' ? media.dataset.src : '');
+    if(vSrc){
+      const s = vSrc.indexOf('#') < 0 ? vSrc + '#t=1.2' : vSrc;
+      body = '<span class="pv vid"><video src="' + s + '" muted playsinline preload="auto" ' +
+        'onloadeddata="this.classList.add(\'ok\')" onloadedmetadata="this.classList.add(\'ok\')" ' +
+        'onerror="this.remove()"></video><span class="play">▶</span></span>';
     }
-    else if(vid){ body = '<span class="pv vid"><span class="play">▶</span></span>'; }
-    else if(img && img.getAttribute('src')){
-      body = '<span class="pv img"><img src="' + img.getAttribute('src') + '" alt="" loading="lazy" ' +
+    else if(iSrc){
+      body = '<span class="pv img"><img src="' + iSrc + '" alt="" ' +
         'onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></span>';
     }
   }
@@ -1114,7 +1116,7 @@ function samplePath(pts, seg){
 
 function buildTrail(){
   const W = trail.clientWidth || 760;
-  const step = W < 520 ? 148 : 156;
+  const step = W < 520 ? 168 : 206;
   const H = Math.max(360, items.length * step + 190);
   trail.style.height = H + 'px';
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -1336,18 +1338,24 @@ function buildTrail(){
 let ticking = false;
 function checkCenter(){
   const vh = window.innerHeight, mid = vh / 2;
+  const mobile = window.innerWidth < 620;
+  const limit = mobile ? 6 : 3;
   const cands = [];
   nodeEls.forEach(n => {
     const r = n.el.getBoundingClientRect();
     const c = r.top + r.height / 2;
-    if(c > vh * 0.12 && c < vh * 0.9) cands.push({n, d: Math.abs(c - mid)});
+    if(c > -r.height && c < vh + r.height) cands.push({n, c, d: Math.abs(c - mid)});
   });
   cands.sort((a, b) => a.d - b.d);
-  const limit = window.innerWidth < 620 ? 1 : 3;
-  const chosen = new Set(cands.slice(0, limit).map(o => o.n));
+  const chosen = new Map(cands.slice(0, limit).map(o => [o.n, o]));
   nodeEls.forEach(n => {
-    const on = chosen.has(n);
+    const o = chosen.get(n);
+    const on = !!o;
     if(on !== n.el.classList.contains('on')) n.el.classList.toggle('on', on);
+    if(o){
+      const f = Math.max(0, Math.min(1, 1 - o.d / (vh * 0.58)));
+      n.el.style.setProperty('--pk', (0.16 + 0.84 * f * f).toFixed(2));
+    }
   });
   ticking = false;
 }
