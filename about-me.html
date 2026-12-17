@@ -340,6 +340,34 @@ h1::after{
 .thumb:hover .m-play span{transform:scale(1.08)}
 .m-cap{font-size:12px;color:rgba(116,80,95,.7);margin:-12px 0 16px;letter-spacing:.05em}
 
+/* ===== 弹窗内的跳转卡片 ===== */
+.linkcard{
+  display:flex;align-items:center;gap:14px;
+  margin:18px 0 20px;padding:15px 17px;
+  border-radius:16px;text-decoration:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(250,232,238,.96));
+  border:1px solid rgba(199,107,136,.32);
+  box-shadow:0 14px 30px -22px rgba(74,32,50,.6);
+  transition:transform .3s cubic-bezier(.2,1.1,.3,1),box-shadow .3s,border-color .3s;
+  animation:mediaIn .5s cubic-bezier(.2,1,.3,1);
+}
+.linkcard:hover{
+  transform:translateY(-3px);
+  border-color:rgba(199,107,136,.75);
+  box-shadow:0 20px 36px -22px rgba(74,32,50,.7);
+}
+.linkcard .lc-ico{
+  flex:0 0 44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;font-size:20px;line-height:1;
+  background:linear-gradient(135deg,#c76b88,#a6577a);color:#fff;
+  box-shadow:0 8px 16px -10px rgba(140,60,90,.85);
+}
+.linkcard .lc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.linkcard .lc-title{font-size:14.5px;font-weight:600;color:#5b2b3d;letter-spacing:.02em}
+.linkcard .lc-desc{font-size:12.5px;line-height:1.55;color:rgba(116,80,95,.78);word-break:break-word}
+.linkcard .lc-go{flex:0 0 auto;font-size:17px;color:#c76b88;transition:transform .3s}
+.linkcard:hover .lc-go{transform:translate(2px,-2px)}
+
 /* ===== 轮播（封面流 · 重叠） ===== */
 .carousel{position:relative;margin:18px 0 20px}
 .car-viewport{
@@ -702,6 +730,23 @@ const CARDS = [
           '12712.jpg','12713.jpg','12714.jpg'
         ]}], layout:'carousel' }
     ]
+  },
+  {
+    zh:"依恋类型", ko:"애착 유형",
+    blocks:[
+      { zh:"感觉冷落这里好久了哈哈哈哈哈，主要是不知道还能介绍什么了。今天突然想到我可以做一些性格测试的问卷☝️",
+        ko:"여기 너무 오랜만에 들르는 것 같아 하하하하하. 사실 뭘 더 소개해야 할지 모르겠더라고. 오늘 문득 생각이 났어, 성격 테스트 설문을 좀 해봐도 되겠다 하고☝️" },
+      { zh:"先做了下这个，之前允植在泡泡提到过不是嘛~",
+        ko:"일단 이걸 먼저 해봤어. 예전에 윤식이가 버블에서 얘기했었잖아~" },
+      { link:{ href:"https://ecrtest.com/ko?res=AQEIF0ikmscUSWX9yT9as29m6nUSzXsyQAAABVoWSXi15AcJ",
+          icon:"link",
+          zhTitle:"ECR-R 依恋类型测试 · 我的结果",
+          koTitle:"ECR-R 애착 유형 테스트 · 내 결과",
+          zhDesc:"默认韩语，点右上角「언어」→「简体中文」可切回中文",
+          koDesc:"기본은 한국어. 오른쪽 위 ‘언어’에서 简体中文를 고르면 중국어로 바뀌어" } },
+      { zh:"我看了下，大部分都还，挺准的，不过也不完全对我感觉🤔",
+        ko:"읽어 봤는데 대부분은 꽤, 꽤 정확한 편이야. 그래도 완전히 나 같지는 않아🤔" }
+    ]
   }
 ];
 
@@ -718,7 +763,7 @@ const transLabel = document.getElementById('transLabel');
 const closeBtn = document.getElementById('closeBtn');
 
 let current = null;      // 当前卡片数据
-let showingKo = false;   // 当前是否显示韩文
+let showingKo = true;    // 默认先显示韩文，点按钮翻译成中文
 let lastFocus = null;
 
 /* ---------- 渲染卡片 ---------- */
@@ -791,7 +836,7 @@ function bindTilt(el, isStatic){
 /* ---------- 打开 / 关闭 ---------- */
 function openCard(i, el){
   current = CARDS[i];
-  showingKo = false;
+  showingKo = true;
   lastFocus = el || null;
 
   mEyebrow.textContent = 'clue ' + pad(i+1);
@@ -929,12 +974,26 @@ function initCarousels(root){
   });
 }
 
+/* 跳转卡片：新窗口打开外部链接 */
+const LC_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
+
+function linkCardHTML(l, ko){
+  return '<a class="linkcard" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' +
+    '<span class="lc-ico">' + (l.icon === 'link' ? LC_ICON : (l.icon || LC_ICON)) + '</span>' +
+    '<span class="lc-main">' +
+      '<span class="lc-title">' + (ko ? (l.koTitle || l.zhTitle) : l.zhTitle) + '</span>' +
+      '<span class="lc-desc">' + (ko ? (l.koDesc || l.zhDesc) : l.zhDesc) + '</span>' +
+    '</span>' +
+    '<span class="lc-go">↗</span></a>';
+}
+
 function renderBody(){
   const ko = showingKo;
   let html;
   if (Array.isArray(current.blocks)){
     html = current.blocks.map(b => {
       if (b.media) return mediaHTML(b.media, b.layout);
+      if (b.link) return linkCardHTML(b.link, ko);
       return '<p>' + (ko ? b.ko : b.zh) + '</p>';
     }).join('');
   } else {
@@ -949,7 +1008,7 @@ function renderBody(){
   mBody.classList.add('fade-swap');
 
   transBtn.classList.toggle('ko', ko);
-  transLabel.textContent = ko ? '원문' : '번역';
+  transLabel.textContent = ko ? '번역' : '원문';
 }
 
 function closeModal(){
