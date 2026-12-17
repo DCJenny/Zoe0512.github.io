@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABOUT ME</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#3b2432;
+  --ink-soft:#74505f;
+  --rose:#c76b88;
+  --rose-deep:#a63f5d;
+  --blush:#f7e3e8;
+  --cream:#fffbf9;
+  --sage:#8a9a71;
+  --line:rgba(84,44,64,.14);
+  --shadow:0 18px 40px -22px rgba(74,32,50,.45);
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --kr:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#f3dde2;
+  overflow-x:hidden;
+  padding:0 0 90px;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== 背景装饰 ===== */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, #ffeef1 0%, rgba(255,238,241,0) 60%),
+    radial-gradient(900px 600px at 92% 4%, #f6dfe8 0%, rgba(246,223,232,0) 62%),
+    radial-gradient(900px 700px at 78% 96%, #f0e4d9 0%, rgba(240,228,217,0) 60%),
+    linear-gradient(160deg,#f8e7ea 0%,#f2d9e0 45%,#efd9d3 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;mix-blend-mode:multiply;
+  animation:drift 18s ease-in-out infinite alternate;}
+.blob.b1{width:420px;height:420px;left:-110px;top:8%;background:#f6c4d2;}
+.blob.b2{width:360px;height:360px;right:-90px;top:26%;background:#e7cfc2;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;left:38%;bottom:-120px;background:#c9d3b5;opacity:.4;animation-delay:-11s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(34px,-40px,0) scale(1.12)}
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(rgba(120,60,85,.5) .7px, transparent .7px);
+  background-size:5px 5px;}
+
+/* ===== 头部 ===== */
+header{
+  position:relative;
+  padding:30px 24px 34px;
+  text-align:center;
+  max-width:1080px;margin:0 auto;
+}
+.back-row{
+  display:flex;justify-content:flex-start;
+  margin:0 0 26px;
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 17px 9px 14px;
+  border-radius:99px;
+  font-size:12.5px;letter-spacing:.08em;
+  color:var(--ink-soft);text-decoration:none;
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  box-shadow:0 8px 20px -16px rgba(74,32,50,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:transform .3s cubic-bezier(.2,1.2,.3,1),color .3s,background .3s,box-shadow .3s;
+}
+.back .arr{font-size:13px;transition:transform .3s}
+.back:hover{
+  transform:translateX(-3px);color:var(--rose-deep);background:#fff;
+  box-shadow:0 12px 24px -16px rgba(166,63,93,.75);
+}
+.back:hover .arr{transform:translateX(-2px)}
+.back em{font-style:normal;font-family:var(--kr);font-size:11.5px;opacity:.8;letter-spacing:.12em}
+.overline{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--kr);font-size:12px;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--ink-soft);opacity:0;animation:fadeUp .9s .15s ease forwards;
+}
+.overline::before,.overline::after{content:"";width:26px;height:1px;background:var(--rose);opacity:.6}
+h1{
+  position:relative;display:inline-block;
+  margin:18px 0 14px;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(46px,11vw,104px);
+  letter-spacing:.1em;
+  line-height:1.04;
+  background:linear-gradient(96deg,#8e3352 0%,#c76b88 38%,#b4657f 62%,#8e3352 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 9s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+h1::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:-12px;height:10px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><path d='M2 8 C 60 2, 120 11, 180 5 C 220 1, 260 9, 298 4' stroke='%23c76b88' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") no-repeat center/100% 100%;
+  transform:scaleX(0);transform-origin:left;
+  animation:drawIn .9s .5s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes drawIn{to{transform:scaleX(1)}}
+.sub{
+  margin-top:26px;
+  font-size:13.5px;letter-spacing:.18em;color:var(--ink-soft);
+  opacity:0;animation:fadeUp .9s .4s ease forwards;
+}
+.sub span{font-family:var(--kr);letter-spacing:.24em;font-size:12px;opacity:.85}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== 卡片网格 ===== */
+.grid{
+  max-width:1080px;margin:46px auto 0;padding:0 24px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;
+}
+.card{
+  position:relative;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:8px;
+  min-height:180px;
+  padding:22px 22px 24px;
+  text-align:left;
+  font-family:inherit;color:inherit;
+  background:linear-gradient(158deg,#fffbfa 0%,#fdf2f2 55%,#f8e6ea 100%);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);
+  cursor:pointer;
+  overflow:hidden;
+  opacity:0;transform:translateY(26px);
+  transition:box-shadow .35s ease,border-color .35s ease,background .35s ease;
+  will-change:transform;
+}
+.card.reveal{animation:cardIn .72s cubic-bezier(.2,1.1,.3,1) both}
+.card.shown{opacity:1;transform:none;animation:none}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(220px 160px at var(--mx,50%) var(--my,50%),rgba(199,107,136,.22),transparent 70%);
+  opacity:0;transition:opacity .4s ease;pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(166,63,93,.4);box-shadow:0 26px 50px -26px rgba(74,32,50,.6),0 0 0 1px rgba(199,107,136,.18)}
+.card:active{transition-duration:.12s}
+.card-no{
+  position:absolute;top:18px;right:20px;
+  font-family:var(--kr);font-size:11px;letter-spacing:.22em;color:rgba(116,80,95,.55);
+}
+.card-dot{
+  position:absolute;top:20px;left:22px;
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(140deg,var(--rose),#e9b7c5);
+  box-shadow:0 0 0 4px rgba(199,107,136,.12);
+  transition:transform .4s cubic-bezier(.2,1.1,.3,1);
+}
+.card:hover .card-dot{transform:scale(1.35) translateY(-1px)}
+.card-key{
+  position:relative;z-index:1;
+  font-family:var(--serif);font-weight:700;font-size:27px;letter-spacing:.06em;line-height:1.2;
+  color:var(--ink);
+}
+.card-key-ko{
+  position:relative;z-index:1;
+  font-family:var(--kr);font-size:13px;letter-spacing:.16em;color:var(--ink-soft);
+  padding-bottom:1px;
+  border-bottom:1px solid rgba(199,107,136,.4);
+}
+.card-go{
+  position:absolute;right:20px;bottom:20px;
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(166,63,93,.32);color:var(--rose-deep);font-size:13px;
+  background:rgba(255,255,255,.6);
+  transform:rotate(0) scale(.9);opacity:.7;
+  transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .35s,background .35s;
+}
+.card:hover .card-go{transform:rotate(45deg) scale(1);opacity:1;background:#fff}
+
+/* 空白（敬请期待）卡 */
+.card.soon{
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 10px,rgba(250,236,239,.45) 10px 20px);
+  border-style:dashed;border-color:rgba(166,63,93,.28);
+  cursor:default;
+  box-shadow:0 10px 26px -22px rgba(74,32,50,.3);
+}
+.card.soon .card-key{color:var(--ink-soft);font-weight:600}
+.card.soon .card-key-ko{color:rgba(116,80,95,.6);border-bottom-color:rgba(116,80,95,.25)}
+.card.soon .card-dot{background:linear-gradient(140deg,#dcc6c6,#e9dcd3);box-shadow:0 0 0 4px rgba(180,140,150,.1)}
+.card.soon:hover{animation:wobble .6s ease}
+@keyframes wobble{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-1.4deg)}
+  75%{transform:rotate(1.4deg)}
+}
+.card.soon::before{display:none}
+
+/* ===== 弹窗 ===== */
+.overlay{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:rgba(48,20,34,.42);
+  -webkit-backdrop-filter:blur(10px) saturate(115%);
+  backdrop-filter:blur(10px) saturate(115%);
+  opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  position:relative;
+  width:min(620px,100%);
+  max-height:min(84vh,760px);
+  display:flex;flex-direction:column;
+  background:linear-gradient(170deg,#fffdfc 0%,#fbf0f1 100%);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:26px;
+  box-shadow:0 40px 90px -36px rgba(40,12,24,.7),0 0 0 1px rgba(199,107,136,.16);
+  overflow:hidden;
+  transform:translateY(26px) scale(.94) rotate(-1.2deg);
+  opacity:0;
+  transition:transform .5s cubic-bezier(.18,1.15,.3,1),opacity .35s ease;
+}
+.overlay.open .modal{transform:translateY(0) scale(1) rotate(0);opacity:1}
+.modal-top{
+  position:relative;
+  padding:30px 30px 18px;
+  border-bottom:1px solid var(--line);
+}
+.modal-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--kr);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);
+}
+.modal-eyebrow i{width:22px;height:1px;background:var(--rose);display:block;font-style:normal}
+.modal-title{
+  margin-top:12px;font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,5vw,34px);letter-spacing:.04em;line-height:1.25;color:var(--ink);
+}
+.modal-title small{display:block;margin-top:6px;font-family:var(--kr);font-weight:400;font-size:13.5px;letter-spacing:.1em;color:var(--ink-soft)}
+.close{
+  position:absolute;top:18px;right:18px;
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(255,255,255,.8);
+  color:var(--rose-deep);font-size:16px;line-height:1;
+  cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,1.2,.3,1),background .3s,color .3s;
+}
+.close:hover{transform:rotate(90deg) scale(1.06);background:var(--rose-deep);color:#fff}
+.close:focus-visible,.trans-btn:focus-visible,.card:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.modal-body{
+  position:relative;
+  flex:1;overflow-y:auto;
+  padding:24px 30px 26px;
+  font-size:15.5px;line-height:1.95;color:#4a2f3c;
+  scrollbar-width:thin;scrollbar-color:rgba(199,107,136,.45) transparent;
+}
+.modal-body::-webkit-scrollbar{width:6px}
+.modal-body::-webkit-scrollbar-thumb{background:rgba(199,107,136,.4);border-radius:99px}
+.modal-body p{margin:0 0 12px}
+.modal-body p:last-child{margin-bottom:0}
+.modal-body .zh p{font-family:var(--sans)}
+.modal-body .ko p{font-family:var(--kr);line-height:2.05}
+.fade-swap{animation:swapIn .45s cubic-bezier(.2,1,.3,1)}
+@keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-foot{
+  padding:14px 30px 22px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,246,247,.9));
+  display:flex;justify-content:center;
+}
+.trans-btn{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:186px;height:50px;padding:0 26px;
+  border:none;border-radius:99px;
+  font-family:var(--kr);font-size:15px;font-weight:500;letter-spacing:.14em;
+  color:#fff7f9;cursor:pointer;
+  background:linear-gradient(120deg,#b2516f 0%,#d07995 50%,#b2516f 100%);
+  background-size:180% 100%;
+  box-shadow:0 14px 26px -14px rgba(166,63,93,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:background-position .6s ease,transform .3s cubic-bezier(.2,1.2,.3,1),box-shadow .3s;
+}
+.trans-btn:hover{background-position:100% 50%;transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(166,63,93,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.trans-btn:active{transform:translateY(0) scale(.98)}
+.trans-btn .ico{
+  font-family:var(--sans);font-size:13px;opacity:.85;
+  transition:transform .5s cubic-bezier(.2,1.4,.3,1);
+}
+.trans-btn.ko .ico{transform:rotate(-8deg)}
+/* 弹窗打开时的星光 */
+.spark{
+  position:fixed;z-index:70;width:6px;height:6px;border-radius:50%;
+  pointer-events:none;
+  animation:sparkFly .9s ease-out forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:.9;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}
+}
+/* ===== 弹窗内的媒体缩略图 ===== */
+.m-media{
+  display:grid;gap:8px;margin:16px 0 18px;
+  animation:mediaIn .5s cubic-bezier(.2,1,.3,1);
+}
+@keyframes mediaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m-media.single{grid-template-columns:1fr;justify-items:start}
+.m-media.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thumb{
+  position:relative;display:block;width:100%;padding:0;border:0;
+  border-radius:12px;overflow:hidden;background:#eee3e4;cursor:zoom-in;
+  box-shadow:0 8px 20px -14px rgba(74,32,50,.55);
+  transition:transform .3s cubic-bezier(.2,1.1,.3,1),box-shadow .3s;
+}
+.m-media.single .thumb{max-width:330px;aspect-ratio:4/3}
+.m-media.grid2 .thumb{aspect-ratio:1/1}
+.m-media.wide .thumb{aspect-ratio:16/9;cursor:pointer}
+.m-media.wide .thumb{max-width:100%}
+.thumb:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 16px 30px -16px rgba(74,32,50,.65)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .m-play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:22px;
+}
+.thumb .m-play span{
+  width:50px;height:50px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(58,25,40,.5);
+  border:1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:transform .3s;
+}
+.thumb:hover .m-play span{transform:scale(1.08)}
+.m-cap{font-size:12px;color:rgba(116,80,95,.7);margin:-12px 0 16px;letter-spacing:.05em}
+
+/* ===== 弹窗内的跳转卡片 ===== */
+.linkcard{
+  display:flex;align-items:center;gap:14px;
+  margin:18px 0 20px;padding:15px 17px;
+  border-radius:16px;text-decoration:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(250,232,238,.96));
+  border:1px solid rgba(199,107,136,.32);
+  box-shadow:0 14px 30px -22px rgba(74,32,50,.6);
+  transition:transform .3s cubic-bezier(.2,1.1,.3,1),box-shadow .3s,border-color .3s;
+  animation:mediaIn .5s cubic-bezier(.2,1,.3,1);
+}
+.linkcard:hover{
+  transform:translateY(-3px);
+  border-color:rgba(199,107,136,.75);
+  box-shadow:0 20px 36px -22px rgba(74,32,50,.7);
+}
+.linkcard .lc-ico{
+  flex:0 0 44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;font-size:20px;line-height:1;
+  background:linear-gradient(135deg,#c76b88,#a6577a);color:#fff;
+  box-shadow:0 8px 16px -10px rgba(140,60,90,.85);
+}
+.linkcard .lc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.linkcard .lc-title{font-size:14.5px;font-weight:600;color:#5b2b3d;letter-spacing:.02em}
+.linkcard .lc-desc{font-size:12.5px;line-height:1.55;color:rgba(116,80,95,.78);word-break:break-word}
+.linkcard .lc-go{flex:0 0 auto;font-size:17px;color:#c76b88;transition:transform .3s}
+.linkcard:hover .lc-go{transform:translate(2px,-2px)}
+
+/* ===== 轮播（封面流 · 重叠） ===== */
+.carousel{position:relative;margin:18px 0 20px}
+.car-viewport{
+  overflow:hidden;padding:16px 0 12px;
+  perspective:1400px;touch-action:pan-y;cursor:grab;
+}
+.car-viewport.dragging{cursor:grabbing}
+.car-track{
+  display:flex;align-items:center;
+  will-change:transform;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.car-slide{
+  flex:0 0 62%;aspect-ratio:4/3;min-height:180px;border-radius:14px;overflow:hidden;
+  margin-right:-13%;
+  background:linear-gradient(135deg,#f7e8eb,#efd9de);
+  box-shadow:0 14px 30px -18px rgba(74,32,50,.6);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,box-shadow .55s ease;
+  transform-origin:center center;
+  cursor:zoom-in;
+  will-change:transform,opacity;
+  position:relative;
+}
+.car-slide::after{
+  content:"图片待上传";
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:rgba(116,80,95,.45);font-size:12px;letter-spacing:.24em;
+}
+.car-slide:last-child{margin-right:0}
+.car-slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.car-slide.is-center{box-shadow:0 24px 44px -18px rgba(74,32,50,.78)}
+.car-arrow{
+  position:absolute;top:44%;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.94);
+  color:var(--rose-deep);font-size:18px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;z-index:5;
+  box-shadow:0 6px 16px -8px rgba(74,32,50,.6);
+  transition:transform .25s,background .25s;
+}
+.car-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+.car-arrow.prev{left:2px}
+.car-arrow.next{right:2px}
+.car-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.car-dots button{
+  width:6px;height:6px;border-radius:99px;border:0;padding:0;
+  background:rgba(166,63,93,.25);cursor:pointer;
+  transition:width .3s,background .3s;
+}
+.car-dots button.on{width:18px;background:var(--rose)}
+@media (max-width:520px){
+  .car-slide{flex-basis:74%;margin-right:-15%}
+  .car-arrow{width:30px;height:30px}
+}
+
+/* ===== 灯箱 ===== */
+.lb{
+  position:fixed;inset:0;z-index:90;
+  display:flex;align-items:center;justify-content:center;
+  padding:30px;
+  background:rgba(30,12,20,.82);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img,.lb video{
+  max-width:92vw;max-height:86vh;border-radius:14px;object-fit:contain;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9);
+  transform:scale(.96);transition:transform .35s cubic-bezier(.2,1.1,.3,1);
+}
+.lb.open img,.lb.open video{transform:scale(1)}
+.lb-close{
+  position:absolute;top:20px;right:22px;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  color:#fff;font-size:16px;cursor:pointer;
+}
+.lb-close:hover{background:rgba(255,255,255,.24)}
+
+/* ===== 页脚 ===== */
+.foot{
+  max-width:1080px;margin:56px auto 0;padding:0 24px;
+  text-align:center;font-family:var(--kr);font-size:11.5px;letter-spacing:.26em;
+  color:rgba(116,80,95,.6);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{min-height:158px;padding:20px}
+  .card-key{font-size:23px}
+  header{padding-top:70px}
+}
+@media (max-width:520px){
+  .grid{gap:13px;padding:0 18px}
+  .card{min-height:140px;border-radius:18px}
+  .card-key{font-size:20px}
+  .card-key-ko{font-size:11.5px;letter-spacing:.1em}
+  .modal-top,.modal-body{padding-left:22px;padding-right:22px}
+  .modal-foot{padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="grain"></div>
+
+<header>
+  <div class="back-row">
+    <a class="back" href="./index.html"><span class="arr">←</span>返回 <em>돌아가기</em></a>
+  </div>
+  <div class="overline">你好，很高兴认识你 · 안녕하세요, 만나서 반가워요</div>
+  <h1>ABOUT ME</h1>
+  <div class="sub">对我好奇的话，请点击以下卡片 <span>· 나한테 궁금한 게 있으면 아래 카드를 눌러줘</span></div>
+</header>
+
+<main class="grid" id="grid" aria-label="线索卡片"></main>
+
+<div class="foot">tap a card to open · 카드를 눌러 열기</div>
+
+<!-- ===== 弹窗 ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <div class="modal-eyebrow"><i></i><span id="mEyebrow">clue 01</span></div>
+      <h2 class="modal-title" id="mTitle">姓名<small id="mTitleKo">이름</small></h2>
+      <button class="close" id="closeBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot">
+      <button class="trans-btn" id="transBtn"><span class="ico">⇄</span><span id="transLabel">번역</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lb" id="lb" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <img id="lbImg" alt="大图" hidden>
+  <video id="lbVid" controls playsinline hidden></video>
+</div>
+
+<script>
+const CARDS = [
+  {
+    zh:"姓名", ko:"이름",
+    zhBody:[
+      "啊哈哈哈哈哈哈这个先保密，以后有机会的话，再说，嘿嘿。",
+      "不过可以透露一下，我有一些玩得好的朋友，都喜欢用我的微信昵称喊我（++0），因为这个昵称和我的真实姓名发音有些相近（在中文里）。"
+    ],
+    koBody:[
+      "아하하하하하 이건 일단 비밀이야. 나중에 기회 되면 알려줄게, 히히.",
+      "그래도 살짝 귀띔하자면, 나랑 친한 친구들은 다들 내 위챗 닉네임으로 날 불러(++0). 이 닉네임이 내 진짜 이름 발음이랑 좀 비슷하거든(중국어에서는)."
+    ]
+  },
+  {
+    zh:"出生日期", ko:"생년월일",
+    zhBody:[
+      "2003 年 5 月 12 日",
+      "（有大致猜到吗？其实之前应该给过提示）"
+    ],
+    koBody:[
+      "2003년 5월 12일",
+      "(대충 짐작했어? 사실 전에 힌트를 줬던 것 같은데)"
+    ]
+  },
+  {
+    zh:"MBTI", ko:"MBTI",
+    zhBody:[
+      "ENFP",
+      "（应该是已知信息）"
+    ],
+    koBody:[
+      "ENFP",
+      "(이미 알고 있는 정보일 거야)"
+    ]
+  },
+  {
+    zh:"喜欢的颜色", ko:"좋아하는 색",
+    zhBody:[
+      "粉色系和绿色系",
+      "（饱和度高的 nonono）"
+    ],
+    koBody:[
+      "핑크 계열이랑 초록 계열",
+      "(채도 높은 건 nonono)"
+    ]
+  },
+  {
+    zh:"喜欢的食物", ko:"좋아하는 음식",
+    zhBody:[
+      "我基本什么都吃，不怎么挑食，也喜欢尝试没有吃过的东西。",
+      "不过出去和朋友聚餐的话，吃的最多的应该是火锅，因为可以在一顿饭里吃到各种各样的食材，会很满足嘿嘿~ 中国有各种各样的火锅哈哈哈，因为国土面积很大嘛，每个地区都有各自的特色的锅底，只要是火锅我都喜欢。",
+      "如果是平时吃饭的话，可能会点重口味的东西比较多，喜欢吃辣的但是又不能太辣；另外就是喜欢巧克力味的一切！"
+    ],
+    koBody:[
+      "나는 웬만한 건 다 먹어서 편식도 잘 안 해, 안 먹어본 것도 도전해 보는 편이야.",
+      "근데 친구들이랑 밥 먹으러 가면 제일 많이 먹는 건 역시 훠궈야. 한 끼에 온갖 재료를 다 먹을 수 있어서 넘 만족스럽거든 히히~ 중국엔 온갖 종류의 훠궈가 있어 하하하, 땅이 넓으니까 지역마다 각자 특색 있는 국물 베이스가 있거든. 훠궈라면 다 좋아해.",
+      "평소에 밥 먹을 때는 좀 자극적인 걸 많이 먹는 편이고, 매운 걸 좋아하지만 너무 매운 건 안 돼. 그리고 초콜릿 맛이면 뭐든 다 좋아해!"
+    ]
+  },
+  {
+    zh:"喜欢 K-pop", ko:"K-pop을 좋아해",
+    zhBody:[
+      "我从小学就开始关注 kpop 了，我想想…… BLACKPINK 是从她们出道开始就喜欢的，现在也还是喜欢，主要是喜欢 ROSÉ（这个应该是已知信息 kkk）。",
+      "然后中间追的男团一直在变，小学时候喜欢 EXO，初中和高中的时候喜欢 BTS，大学时期喜欢 SEVENTEEN（发现追的都是大势团 kkk）。现在没有特别喜欢的男团了哦~~",
+      "不过我之前追星一直很佛系来着，没想着见真人啥的，基本上都是只听听歌看看舞台追追综艺买买专辑周边，演唱会也只有工作之后才开始去；像这样一场接一场地去见面会，还真是第一次，估计之后也不会再有其他人能让我这样子到处飞来飞去的了 ˵＞𖥦＜˵（ROSÉ 应该也可以）。"
+    ],
+    koBody:[
+      "난 초등학교 때부터 K-pop을 챙겨봤어. 생각해 보면…… BLACKPINK는 데뷔 때부터 좋아했고 지금도 좋아해. 주로 ROSÉ를 좋아하지(이건 이미 알고 있는 정보 kkk).",
+      "그 사이에 쫓아다닌 남자 그룹은 계속 바뀌었는데, 초등학교 땐 EXO, 중·고등학교 땐 BTS, 대학 때는 SEVENTEEN이었어(보니까 다 대세 그룹만 쫓아다녔네 kkk). 지금은 특별히 좋아하는 남자 그룹은 없어~~",
+      "근데 나는 원래 덕질을 아주 느긋하게 하는 편이라, 실제로 만나보겠다는 생각은 별로 안 했어. 그냥 노래 듣고 무대 보고 예능 챙겨보고 앨범이랑 굿즈 사는 정도였고, 콘서트도 취업하고 나서야 가기 시작했어. 이렇게 한 무대 또 한 무대 실제로 만나러 다니는 건 진짜 처음이야. 앞으로도 다른 누가 나를 이렇게 여기저기 날아다니게 만들 것 같진 않아 ˵＞𖥦＜˵(ROSÉ 정도는 가능할 것 같아)."
+    ]
+  },
+  {
+    zh:"职业", ko:"직업",
+    zhBody:[
+      "对这个很好奇吗？那先说我大学学的什么吧——我是信息管理与信息系统专业的，我搜了一下，韩国好像有类似的：경영정보학과（MIS，Management Information Systems）——应该就是这个。",
+      "现在在 AI + 高等教育行业做课程交付工程师，主要是和客户（大学老师）开各种会，然后再使唤 GPT 干这干那的，把项目做好然后交付给客户，大致就是这样。"
+    ],
+    koBody:[
+      "이것도 궁금해? 그럼 먼저 내가 대학에서 뭘 공부했는지부터 말할게. 나는 정보관리·정보시스템 전공이야. 찾아보니까 한국에도 비슷한 게 있더라고——경영정보학과(MIS, Management Information Systems)——이게 그거야.",
+      "지금은 AI + 고등교육 업계에서 커리큘럼 딜리버리 엔지니어로 일하고 있어. 주로 고객(대학 교수님들)과 각종 회의를 하고, 그다음엔 GPT를 부려서 이것저것 시키고, 프로젝트를 잘 만들어서 고객에게 전달하는 일이야. 대략 이런 느낌이야."
+    ]
+  },
+  {
+    zh:"我的🐰🐰", ko:"내 토끼들",
+    blocks:[
+      { zh:"这个也想介绍一下哈哈！他们叫小灰和小白，没错就是那么草率，我直接拿颜色做名字了。",
+        ko:"이것도 소개하고 싶었어 하하! 이름은 샤오후이(小灰)랑 샤오바이(小白)야. 그래, 이름 짓는 게 딱 그렇게 대충이야, 그냥 색깔로 이름을 지었어." },
+
+      { zh:"其实我养兔兔是有契机的，当时是大四的某一天，因为牙疼，我去医院看牙来着。从医院出来后在等公交的时候，在公交车站台边上看到了一个很显眼的玫红色购物袋，出于好奇我去瞄了一眼，然后就看到👇",
+        ko:"사실 내가 토끼를 키우게 된 데는 계기가 있어. 4학년 때 어느 날, 이가 아파서 병원에 가서 치과 진료를 받았어. 병원에서 나와서 버스를 기다리는데, 정류장 옆에 아주 눈에 띄는 로즈핑크 쇼핑백이 있더라고. 궁금해서 슬쩍 들여다봤더니, 그리고 이걸 봤어👇" },
+      { media:[{type:'img', src:'01.jpg'}], layout:'single' },
+
+      { zh:"当时没怎么思考就决定把它带回去了，因为是看牙的时候遇见的，给它取名叫牙牙。幸好我的室友们也都很喜欢它，那会儿我们都正为毕业论文焦头烂额呢，它的出现真的给我们带来不少慰藉，基本上一天里，它不是在这张桌子上玩，就是在那张桌子上玩。",
+        ko:"그때 별생각 없이 그냥 데려가기로 했어. 치과에 갔다가 만난 거라서 이름은 ‘야야(牙牙)’라고 지었어. 다행히 룸메이트들도 다 좋아해 줬어. 그때 우리 다 졸업논문 때문에 정신이 없었는데, 이 녀석이 나타난 게 정말 큰 위로가 됐어. 하루 종일 이 책상에서 놀다가 저 책상에서 놀다가, 그렇게 지냈어." },
+      { media:[{type:'video', src:'v1.mp4'}], layout:'wide' },
+
+      { zh:"它还陪我吃饭呢",
+        ko:"밥 먹을 때도 나랑 같이 있어 줬어" },
+      { media:[
+          {type:'img', src:'03.jpg'},
+          {type:'img', src:'04.jpg'},
+          {type:'img', src:'05.jpg'},
+          {type:'img', src:'02.jpg'}
+        ], layout:'grid2' },
+
+      { zh:"但是……一周后它就走了，搜了一下，应该是有球虫……其实那天深夜我就发现它状态不太对，去网上搜了之后买了草粉、葡萄糖、电解质，能喂的都喂了，在感觉它恢复了体力和食欲后我才去睡觉，以为会没事的来着……结果第二天一早室友把我叫醒，说它不动了",
+        ko:"근데…… 일주일 뒤에 이 녀석이 떠났어. 찾아보니까 코시디움(球虫) 때문인 것 같아…… 사실 그날 늦은 밤에 상태가 좀 이상한 걸 알아챘고, 인터넷으로 검색해서 건초 가루, 글루코스, 전해질을 사서, 줄 수 있는 건 다 줬어. 체력이랑 식욕이 돌아온 것 같아서 그제야 잠들었는데, 괜찮을 거라고 생각했는데…… 다음 날 아침에 룸메이트가 날 깨워서, 안 움직인다고 했어" },
+
+      { zh:"我们都很伤心，我和另一个室友甚至还哭了，我们都没想到这个突然出现而且仅仅只相处了一周的小家伙，已经在我们心里种下了这么深的种子；我们一起把它埋在了宿舍楼后面的草地里，把它喜欢的磨牙棒和草饼都放进去了。",
+        ko:"우리 다 너무 슬펐고, 나랑 다른 룸메이트 한 명은 울기까지 했어. 갑자기 나타나서 겨우 일주일 같이 지낸 작은 녀석이, 우리 마음에 이렇게 깊게 자리를 잡을 줄은 몰랐어. 우리는 같이 기숙사 뒤쪽 잔디밭에 묻어 줬고, 좋아했던 이갈이용 나무랑 건초 쿠키도 같이 넣어 줬어." },
+
+      { zh:"后面一周还不是两周吧，我们都还是很想它，然后是一个室友在某一天突然说，要不我们再去买一只吧——其实我很早就有这个想法，不过我想着说牙牙刚走我就这样是不是不太好（那什么，有点找替代品的意思，而且本身我就感觉有点对不起牙牙，把它接回来了但是没有照顾好她）。",
+        ko:"그 뒤 일주일인지 이주일인지, 우리는 계속 이 녀석이 보고 싶었어. 그러다 어느 날 룸메이트 한 명이 갑자기, 우리 한 마리 더 사는 거 어때? 하고 말했어——사실 나도 그 생각을 훨씬 전부터 하고 있었는데, 야야가 막 떠난 상황에 그러는 게 좀 아닌 것 같아서(뭐랄까, 대체품을 찾는 것 같고, 애초에 야야한테 미안한 마음도 있었어. 데려왔는데 잘 돌보지 못했으니까)." },
+
+      { zh:"所以就先有了小白，后有了小灰（当时已经不满足于只有一只了哈哈哈，而且觉得两只一起会更好玩）。其实一开始他们有大名，因为忘不掉牙牙，所以想把他们的名字也和牙牙联系上，所以就叫牙膏和牙刷，但是到后面发现还是叫小灰小白比较顺口。这里还有个乌龙，买小白的时候那个店家和我说是男孩，所以我接二胎的时候也特地找了小男孩。结果……当小白再大一点的时候，我们自己从网上搜索了辨认方式，发现它是女孩子……………………………………",
+        ko:"그래서 샤오바이가 먼저, 그다음 샤오후이가 왔어(그때는 이미 한 마리로 만족이 안 됐어 하하하, 두 마리면 더 재밌을 것 같았거든). 사실 처음엔 이 녀석들한테도 진짜 이름이 있었어. 야야를 잊을 수가 없어서 이름도 야야랑 이어지게 하고 싶어서, 치약(牙膏)이랑 칫솔(牙刷)이라고 지었어. 근데 시간이 지나니까 역시 샤오후이, 샤오바이가 더 입에 붙더라고. 여기 웃픈 에피소드도 하나 있어. 샤오바이를 살 때 상점 주인이 남자애라고 했어서, 두 번째 애를 들일 때도 일부러 수컷을 찾았어. 근데…… 샤오바이가 조금 더 자랐을 때, 우리끼리 인터넷으로 구별법을 찾아보고 나서 알게 됐어. 이 녀석은 여자애였어………………………………" },
+
+      { zh:"然后，是的，他俩有了爱情的结晶；这也有个很夸张的事，其实我带小灰去绝育了来着，但是按照小白生育的时间推算，她应该就是在我带小灰去绝育的前一周怀上了……其实我家里人一直在催我带小灰去绝育，但是那会儿刚毕业我忙着找工作，而且天气又热，我看小灰也没怎么发情，就一直拖拖拖，没想到就……不过小小兔们出生的时候，我家里人都很惊喜，而且外公外婆都非常贴心地在照顾他们（明明最开始的时候一直表现出，很担心小白会怀孕的样子）。",
+        ko:"그리고, 그래, 둘이 사랑의 결실을 맺었어. 여기엔 정말 놀라운 일도 있었는데, 사실 샤오후이를 중성화 수술에 데려갔었어. 근데 샤오바이가 출산한 시점으로 따져 보면, 샤오후이를 데려가기 일주일 전쯤에 이미 임신을 했던 것 같아…… 사실 집안에서는 계속 샤오후이 중성화를 하라고 재촉했는데, 그때 막 졸업해서 취업 준비하느라 바빴고, 날씨도 더웠고, 샤오후이가 딱히 발정하는 것 같지도 않아서 계속 미루고 미뤘는데, 설마 그렇게 될 줄이야…… 그래도 아기 토끼들이 태어났을 때 집안 식구들도 다 아주 놀라고 기뻐했고, 외할아버지 외할머니께서도 정말 잘 돌봐 주셨어(처음에는 계속 샤오바이가 임신할까 봐 걱정하는 모습이었는데 말이야)." },
+      { media:[
+          {type:'img', src:'06.jpg'},
+          {type:'img', src:'07.jpg'},
+          {type:'img', src:'08.jpg'},
+          {type:'img', src:'09.jpg'}
+        ], layout:'grid2' },
+
+      { zh:"一个没控制住就说多了，总之就是，没有遇见牙牙的话，我根本没想过要养兔兔。所以这也是一段，很短暂，很酸涩？但是又很奇妙的缘分。",
+        ko:"하나 조절이 안 돼서 말이 길어졌네. 어쨌든, 야야를 만나지 않았더라면 나는 토끼를 키울 생각을 아예 안 했을 거야. 그래서 이건 아주 짧고, 조금 씁쓸한? 그래도 참 신기한 인연이야." },
+
+      { zh:"BTW 其实我一直以来想养的是狗狗，最喜欢的是萨摩耶（金毛也喜欢），但是感觉养大型犬，需要我有一定条件……如果实在没那个能力的话小型犬也可以，小型犬的话想养雪纳瑞……",
+        ko:"BTW 나는 원래 계속 개를 키우고 싶었어. 제일 좋아하는 건 사모예드(골든 리트리버도 좋아해). 근데 대형견을 키우려면 나한테 일정한 조건이 갖춰져야 할 것 같아…… 정 그럴 형편이 안 되면 소형견도 괜찮아, 소형견이면 슈나우저를 키우고 싶어……" },
+
+      { zh:"好吧，就念叨到这，这篇像是在写作文了，谢谢你看完哈哈哈",
+        ko:"자, 얘기는 여기까지. 이 글은 거의 작문 숙제 같네. 끝까지 읽어 줘서 고마워 하하하" }
+    ]
+  },
+  {
+    zh:"喜欢的电影", ko:"좋아하는 영화",
+    blocks:[
+      { zh:"最喜欢特效大片，能给人强烈的视觉冲击的，所以就是科幻片、奇幻片、灾难片、丧尸片这种；然后就是动作片、犯罪悬疑片以及动画电影，好像什么都看哈哈哈~ 剧情线精彩的剧情片也看。",
+        ko:"나는 스펙터클한 영화를 제일 좋아해. 강한 시각적 충격을 주는 그런 거 말이야. 그래서 SF, 판타지, 재난, 좀비 영화 이런 쪽이고, 그다음엔 액션, 범죄 미스터리, 그리고 애니메이션 영화도 좋아해. 웬만한 건 다 보는 것 같아 하하하~ 스토리라인이 탄탄한 드라마 영화도 봐." },
+
+      { zh:"《挽救计划》我也超喜欢！当时去电影院看了两遍，然后有朋友来我家玩的时候又和她一起用投影仪看了一遍。哦对，看完电影后我还买了原著！因为好像刷到原著有好多电影没拍出来的很可爱的情节哈哈哈，不过我还没翻开来看过…………",
+        ko:"『구조 계획(挽救计划)』도 정말 좋아해! 그때 극장에서 두 번 봤고, 나중에 친구가 우리 집에 놀러 왔을 때 또 같이 프로젝터로 한 번 더 봤어. 아 맞다, 영화 보고 나서 원작 책도 샀어! 원작에는 영화에 안 담긴 귀여운 장면이 많다는 글을 봤거든 하하하. 근데 아직 펼쳐 보지는 않았어…………" },
+      { media:[{type:'img', src:'wj.jpg'}], layout:'single' },
+
+      { zh:"然后今年另一部印象比较深的就是《F1 狂飙飞车》了，好像也是去电影院看了两遍。",
+        ko:"그리고 올해 또 인상 깊었던 건 『F1 더 무비(狂飙飞车)』야. 이것도 극장에서 두 번 본 것 같아." },
+
+      { zh:"悬疑片里超喜欢《看不见的客人》《恐怖游轮》《因果报应》，但是这类电影知道结局的话，再看其实就没那么刺激了，所以一般不会二刷。",
+        ko:"미스터리 영화 중에서는 『보이지 않는 손님(看不见的客人)』, 『트라이앵글(恐怖游轮)』, 『마하라자(因果报应)』를 정말 좋아해. 근데 이런 영화는 결말을 아니까 다시 보면 그렇게 자극적이지 않아서, 보통 두 번 보지는 않아." },
+
+      { zh:"剩下我记得我看了不止一遍的就是《泰坦尼克号》《环太平洋 1》《僵尸世界大战》《寻梦环游记》《2012》《侏罗纪世界》和《侏罗纪公园》系列、《千与千寻》《移动迷宫》《超凡蜘蛛侠》系列……应该还有其他的，暂时想到这些。",
+        ko:"나머지 중에 내가 두 번 이상 본 기억이 있는 건 『타이타닉』, 『퍼시픽 림』1, 『월드 워 Z』, 『코코』, 『2012』, 『쥬라기 월드』와 『쥬라기 공원』 시리즈, 『센과 치히로의 행방불명』, 『메이즈 러너』, 『어메이징 스파이더맨』 시리즈…… 아마 더 있을 거야. 지금 떠오르는 건 이 정도." }
+    ]
+  },
+  {
+    zh:"田径", ko:"육상",
+    blocks:[
+      { zh:"吼吼吼吼吼，现在想开始说说我擅长的事~~ 首先说一个你可能想不到的，我很擅长运动的哦！我从小学，到初中，到高中，到大学，全部都是学校田径队的，主攻的项目是跨栏和三级跳远。",
+        ko:"우와아아아, 이제 내가 잘하는 얘기를 시작해 볼까~~ 먼저 네가 상상 못 할 것 하나, 나 운동을 꽤 잘해! 초등학교부터 중학교, 고등학교, 대학까지 전부 학교 육상부였고, 주 종목은 허들(跨栏)이랑 삼단뛰기(三级跳远)였어." },
+
+      { zh:"（为什么呢？因为纯跑步很吃天赋，我是属于有点天赋但是又没那么有天赋的，然后当时小学的教练就建议我试试跨栏，练了之后发现我肢体协调性不错，所以之后跨栏就成了我的专项）。这个项目其实挺水的，因为每次报名的人都不是很多（比起其他热门项目），所以很好拿奖哈哈哈哈哈哈。另一个三级跳远我练得不怎么多，因为其实有点怕摔进沙坑，每次比赛都是看状态发挥……",
+        ko:"(왜냐면 순수 달리기는 재능을 많이 타는데, 나는 재능이 조금은 있지만 그렇게까지 있는 편은 아니었거든. 그래서 그때 초등학교 코치님이 허들을 한번 해 보라고 권하셨어. 해 보고 나니까 몸의 협응력이 괜찮다는 걸 알게 돼서, 그 뒤로 허들이 내 전문 종목이 됐어.) 사실 이 종목은 좀 별거 없어, 매번 신청하는 사람이 별로 없거든(다른 인기 종목에 비하면). 그래서 상 타기가 쉬웠어 하하하하하. 다른 하나인 삼단뛰기는 그렇게 많이 연습하지 않았어. 사실 모래 구덩이에 넘어질까 봐 좀 무서워서, 경기마다 그날 컨디션에 따라 했어……" },
+
+      { zh:"以图片为证👇",
+        ko:"사진이 증거야👇" },
+      { media:[
+          {type:'img', src:'1233.jpg'},
+          {type:'img', src:'1234.jpg'}
+        ], layout:'grid2' },
+
+      { zh:"我有很多奖状滴！但是现在只翻得到这张图",
+        ko:"나 상장 엄청 많아! 근데 지금은 이 사진 하나밖에 못 찾겠어" }
+    ]
+  },
+  {
+    zh:"一些小习惯", ko:"작은 습관들",
+    blocks:[
+      { zh:"1. 一个人吃饭的时候必须播放视频边看边吃，没有选好这顿饭看什么的话，就不会开动。如果当下有在追的电视剧就会播放这部剧，没有的话，会在 B 站（中国的一个类似 YouTube 的视频网站）找一些美食博主、旅游博主的视频来看。我不怎么刷抖音，比起短视频更喜欢长视频。",
+        ko:"1. 혼자 밥 먹을 때는 반드시 영상을 틀어 놓고 보면서 먹어. 이번 끼니에 뭘 볼지 정하지 못하면 젓가락을 안 들어. 지금 보고 있는 드라마가 있으면 그걸 틀고, 없으면 B站(중국의 YouTube 같은 동영상 사이트)에서 먹방 블로거나 여행 블로거 영상을 찾아봐. 나는 抖音을 거의 안 해서, 숏폼보다 긴 영상을 더 좋아해." },
+
+      { zh:"2. 超喜欢听歌！感觉除了睡觉的时候，还有需要和别人对话的时候，我的两只耳朵很少会有都空闲着的状态——我的人生不能没有 BGM🎶🎶🎶 工作的时候会听（除了开会时）、走路或者坐车的时候会听、做家务的时候听、洗漱的时候也听……歌单里韩文歌、英文歌、中文歌占比差不多吧应该。也很喜欢唱歌，在听歌的时候如果播到我会唱的歌曲，基本上都会跟着哼几句（除了工作的时候），也经常和朋友们约着去 KTV。",
+        ko:"2. 노래 듣는 걸 정말 좋아해! 잠잘 때랑 다른 사람과 대화해야 할 때를 빼고는, 내 두 귀가 다 비어 있는 상태가 거의 없는 것 같아——내 인생에 BGM은 없으면 안 돼🎶🎶🎶 일할 때도 듣고(회의할 때 빼고), 걸어 다니거나 차 타고 갈 때도 듣고, 집안일할 때도, 세수할 때도 들어…… 플레이리스트에서 한국 노래, 영어 노래, 중국 노래 비율이 비슷한 것 같아. 노래 부르는 것도 좋아해서, 듣다가 내가 아는 노래가 나오면 거의 따라 흥얼거려(일할 때 빼고). 친구들이랑 KTV에 가는 것도 자주 있어." }
+    ]
+  },
+  {
+    zh:"极限运动和户外运动", ko:"익스트림·아웃도어",
+    blocks:[
+      { zh:"其实我感兴趣的应该也不算很极限的那种，目前已经尝试过的有潜水、滑雪（之前滑过双板，最近刚开始学单板），这两个都很爱，得持续发展一下嘻嘻~~还有想尝试的有蹦极、滑翔伞、跳伞、冲浪，这些。",
+        ko:"사실 내가 관심 있는 건 막 엄청 익스트림한 건 아닌 것 같아. 지금까지 해본 건 스쿠버다이빙, 스키(전에는 양발 스키를 탔고, 최근에 스노보드를 막 배우기 시작했어)야. 둘 다 너무 좋아해서 계속 해볼 생각이야 히히~~ 앞으로 해보고 싶은 건 번지점프, 패러글라이딩, 스카이다이빙, 서핑 이런 것들." },
+
+      { zh:"既然说到潜水了，我就 po 一些实况图吧，我也就潜过那一次，是今年年初在普吉岛，真的很好玩！！而且我当时在水下适应得很快啊哈哈哈",
+        ko:"김에 다이빙 얘기가 나왔으니 라이브 사진을 좀 올려볼게. 나도 그때 딱 한 번 잠수해 봤어. 올해 초 푸껫에서였는데 정말 재미있었어!! 게다가 그때 물속에 금방 적응했어 하하하" },
+      { media:[{type:'video', src:'qs.mp4'}], layout:'wide' },
+
+      { zh:"户外运动的话，喜欢徒步和露营。",
+        ko:"아웃도어 활동으로는 하이킹이랑 캠핑을 좋아해." },
+
+      { zh:"徒步是去年十月尝试了一条云南那边的线路，是两天一夜的行程，那天晚上是住在山上的小木屋里，我觉得很有趣，而且沿途走的都是那种没有经过建设的、非常原始的道路，这也很新奇，沿途看到的景色也是很原始的，是我的取向。",
+        ko:"하이킹은 작년 10월에 윈난 쪽 코스를 해봤어. 1박 2일 일정이었고, 그날 밤은 산 위 작은 오두막에서 잤어. 정말 재미있었고, 길이 개발되지 않은 아주 원시적인 길이라 신선했어. 길에서 본 풍경도 아주 자연 그대로라 내 취향이었어." },
+      { media:[{type:'carousel', items:[
+          '1273.jpg','1274.jpg','1275.jpg','1276.jpg','1277.jpg',
+          '1278.jpg','1279.jpg','12710.jpg','12711.jpg'
+        ]}], layout:'carousel' },
+
+      { zh:"露营目前还没有尝试过搭帐篷过夜的那种，上面提到的睡在小木屋算吗？可能不太算哈哈哈，不过有尝试过野炊，也就今年六月份和朋友去的，当时因为没有提前做攻略，临时买的木炭，貌似品种没买对，生火生了老半天才生起来…………还有两只小野狗一直在我们周围转悠，当时吃剩的骨头都丢给他们了",
+        ko:"캠핑은 아직 텐트 치고 하룻밤 자는 스타일은 해본 적이 없어. 위에 말한 오두막에서 잔 건 캠핑으로 칠까? 아마 아닐 것 같아 하하하. 그래도 야외 취사는 해봤어. 올해 6월에 친구들이랑 갔는데, 미리 정보를 찾아보지 않고 급하게 숯을 샀더니 종류를 잘못 골랐는지 불 붙이는 데 한참 걸렸어………… 그리고 작은 들개 두 마리가 계속 주변을 맴돌아서, 먹다 남은 뼈다귀를 다 던져줬어." },
+      { media:[{type:'carousel', items:[
+          '12712.jpg','12713.jpg','12714.jpg'
+        ]}], layout:'carousel' }
+    ]
+  },
+  {
+    zh:"依恋类型", ko:"애착 유형",
+    blocks:[
+      { zh:"感觉冷落这里好久了哈哈哈哈哈，主要是不知道还能介绍什么了。今天突然想到我可以做一些性格测试的问卷☝️",
+        ko:"여기 너무 오랜만에 들르는 것 같아 하하하하하. 사실 뭘 더 소개해야 할지 모르겠더라고. 오늘 문득 생각이 났어, 성격 테스트 설문을 좀 해봐도 되겠다 하고☝️" },
+      { zh:"先做了下这个，之前允植在泡泡提到过不是嘛~",
+        ko:"일단 이걸 먼저 해봤어. 예전에 윤식이가 버블에서 얘기했었잖아~" },
+      { link:{ href:"https://ecrtest.com/ko?res=AQEIF0ikmscUSWX9yT9as29m6nUSzXsyQAAABVoWSXi15AcJ",
+          icon:"link",
+          zhTitle:"ECR-R 依恋类型测试 · 我的结果",
+          koTitle:"ECR-R 애착 유형 테스트 · 내 결과",
+          zhDesc:"默认韩语，点右上角「언어」→「简体中文」可切回中文",
+          koDesc:"기본은 한국어. 오른쪽 위 ‘언어’에서 简体中文를 고르면 중국어로 바뀌어" } },
+      { zh:"我看了下，大部分都还，挺准的，不过也不完全对我感觉🤔",
+        ko:"읽어 봤는데 대부분은 꽤, 꽤 정확한 편이야. 그래도 완전히 나 같지는 않아🤔" }
+    ]
+  }
+];
+
+const SOON_COUNT = 5;
+const grid = document.getElementById('grid');
+const overlay = document.getElementById('overlay');
+const modal = document.getElementById('modal');
+const mBody = document.getElementById('mBody');
+const mTitle = document.getElementById('mTitle');
+const mTitleKo = document.getElementById('mTitleKo');
+const mEyebrow = document.getElementById('mEyebrow');
+const transBtn = document.getElementById('transBtn');
+const transLabel = document.getElementById('transLabel');
+const closeBtn = document.getElementById('closeBtn');
+
+let current = null;      // 当前卡片数据
+let showingKo = true;    // 默认先显示韩文，点按钮翻译成中文
+let lastFocus = null;
+
+/* ---------- 渲染卡片 ---------- */
+function pad(n){ return String(n).padStart(2,'0'); }
+
+CARDS.forEach((c, i) => {
+  const el = document.createElement('button');
+  el.className = 'card';
+  el.type = 'button';
+  el.setAttribute('aria-label', c.zh + ' / ' + c.ko);
+  el.innerHTML =
+    '<span class="card-no">' + pad(i+1) + '</span>' +
+    '<span class="card-dot"></span>' +
+    '<span class="card-key">' + c.zh + '</span>' +
+    '<span class="card-key-ko">' + c.ko + '</span>' +
+    '<span class="card-go">↗</span>';
+  el.style.animationDelay = (0.18 + i * 0.09) + 's';
+  bindTilt(el);
+  el.addEventListener('click', () => openCard(i, el));
+  grid.appendChild(el);
+});
+
+for (let k = 0; k < SOON_COUNT; k++){
+  const i = CARDS.length + k;
+  const el = document.createElement('div');
+  el.className = 'card soon';
+  el.setAttribute('aria-label', '敬请期待 / 기대해 주세요');
+  el.innerHTML =
+    '<span class="card-no">' + pad(i+1) + '</span>' +
+    '<span class="card-dot"></span>' +
+    '<span class="card-key">敬请期待</span>' +
+    '<span class="card-key-ko">기대해 주세요</span>';
+  el.style.animationDelay = (0.18 + i * 0.09) + 's';
+  bindTilt(el, true);
+  grid.appendChild(el);
+}
+
+/* 依次浮现 */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add('reveal');
+      e.target.addEventListener('animationend', () => {
+        e.target.classList.add('shown');
+      }, { once:true });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+/* 鼠标倾斜 + 跟随光斑 */
+function bindTilt(el, isStatic){
+  el.addEventListener('mousemove', (ev) => {
+    const r = el.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width;
+    const py = (ev.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', (px*100) + '%');
+    el.style.setProperty('--my', (py*100) + '%');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rx = isStatic ? 0 : (py - .5) * -7;
+    const ry = isStatic ? 0 : (px - .5) * 9;
+    el.style.transform = 'translateY(-6px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = '';
+  });
+}
+
+/* ---------- 打开 / 关闭 ---------- */
+function openCard(i, el){
+  current = CARDS[i];
+  showingKo = true;
+  lastFocus = el || null;
+
+  mEyebrow.textContent = 'clue ' + pad(i+1);
+  mTitle.firstChild.nodeValue = current.zh;
+  mTitleKo.textContent = current.ko;
+  renderBody();
+
+  overlay.hidden = false;
+  // 强制 reflow 以触发过渡
+  void overlay.offsetWidth;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  burstSparks(el);
+  setTimeout(() => closeBtn.focus(), 260);
+}
+
+/* 媒体缩略图 */
+function mediaHTML(list, layout){
+  const cells = list.map(m => {
+    if (m.type === 'carousel'){
+      const slides = m.items.map(src =>
+        '<div class="car-slide" data-src="' + src + '"><img src="' + src + '" alt="照片" loading="lazy"></div>'
+      ).join('');
+      return '<div class="carousel" data-carousel>' +
+        '<div class="car-viewport"><div class="car-track">' + slides + '</div></div>' +
+        '<button class="car-arrow prev" type="button" aria-label="上一张">‹</button>' +
+        '<button class="car-arrow next" type="button" aria-label="下一张">›</button>' +
+        '<div class="car-dots"></div></div>';
+    }
+    if (m.type === 'video'){
+      return '<div class="thumb" data-type="video" data-src="' + m.src + '">' +
+        '<video src="' + m.src + '" preload="metadata" muted playsinline></video>' +
+        '<span class="m-play"><span>▶</span></span></div>';
+    }
+    return '<div class="thumb" data-type="img" data-src="' + m.src + '">' +
+      '<img src="' + m.src + '" alt="照片" loading="lazy"></div>';
+  }).join('');
+  if (list.length === 1 && list[0].type === 'carousel') return cells;
+  return '<div class="m-media ' + (layout || 'grid2') + '">' + cells + '</div>';
+}
+
+/* 轮播初始化：居中放大、两侧倾斜变淡 */
+function initCarousels(root){
+  root.querySelectorAll('.carousel').forEach(car => {
+    const viewport = car.querySelector('.car-viewport');
+    const track = car.querySelector('.car-track');
+    const slides = Array.from(track.querySelectorAll('.car-slide'));
+    const dotsWrap = car.querySelector('.car-dots');
+    let index = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', '第' + (i+1) + '张');
+      d.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function layout(){
+      const vw = viewport.clientWidth;
+      const slideW = slides[0].offsetWidth;
+      const step = slides.length > 1
+        ? slides[1].offsetLeft - slides[0].offsetLeft
+        : slideW;
+      const activeLeft = slides[index].offsetLeft;
+      const x = vw / 2 - (activeLeft + slideW / 2);
+      track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+
+      slides.forEach((s, i) => {
+        const delta = i - index;
+        const ad = Math.abs(delta);
+        const rot = Math.max(-1, Math.min(1, delta)) * -22;
+        const scale = delta === 0 ? 1 : 0.88;
+        s.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale + ')';
+        s.style.opacity = delta === 0 ? '1' : String(1 - Math.min(ad, 2) * 0.28);
+        s.style.zIndex = String(10 - ad);
+        s.classList.toggle('is-center', i === index);
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === index));
+    }
+
+    function go(i){
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      layout();
+    }
+
+    car.querySelector('.prev').addEventListener('click', () => go(index - 1));
+    car.querySelector('.next').addEventListener('click', () => go(index + 1));
+
+    /* 触摸 / 鼠标拖拽切换 */
+    let startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
+    viewport.addEventListener('pointerdown', e => {
+      dragging = true; moved = false; dx = 0;
+      startX = e.clientX; startY = e.clientY;
+      viewport.classList.add('dragging');
+      track.style.transition = 'none';
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dx = e.clientX - startX;
+      if (Math.abs(dx) > 8 || Math.abs(e.clientY - startY) > 8) moved = true;
+      if (moved){
+        const vw = viewport.clientWidth;
+        const slideW = slides[0].offsetWidth;
+        const activeLeft = slides[index].offsetLeft;
+        const baseX = vw / 2 - (activeLeft + slideW / 2);
+        track.style.transform = 'translateX(' + (baseX + dx).toFixed(1) + 'px)';
+      }
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('dragging');
+      track.style.transition = '';
+      if (moved && Math.abs(dx) > 42){
+        go(index + (dx < 0 ? 1 : -1));
+      } else {
+        layout();
+      }
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('pointerleave', endDrag);
+
+    /* 拖拽后不触发点击放大 */
+    viewport.addEventListener('click', e => {
+      if (moved){ e.stopPropagation(); e.preventDefault(); return; }
+      const sl = e.target.closest('.car-slide');
+      if (sl) openLightbox('img', sl.dataset.src);
+    });
+
+    window.addEventListener('resize', layout);
+    requestAnimationFrame(layout);
+  });
+}
+
+/* 跳转卡片：新窗口打开外部链接 */
+const LC_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
+
+function linkCardHTML(l, ko){
+  return '<a class="linkcard" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' +
+    '<span class="lc-ico">' + (l.icon === 'link' ? LC_ICON : (l.icon || LC_ICON)) + '</span>' +
+    '<span class="lc-main">' +
+      '<span class="lc-title">' + (ko ? (l.koTitle || l.zhTitle) : l.zhTitle) + '</span>' +
+      '<span class="lc-desc">' + (ko ? (l.koDesc || l.zhDesc) : l.zhDesc) + '</span>' +
+    '</span>' +
+    '<span class="lc-go">↗</span></a>';
+}
+
+function renderBody(){
+  const ko = showingKo;
+  let html;
+  if (Array.isArray(current.blocks)){
+    html = current.blocks.map(b => {
+      if (b.media) return mediaHTML(b.media, b.layout);
+      if (b.link) return linkCardHTML(b.link, ko);
+      return '<p>' + (ko ? b.ko : b.zh) + '</p>';
+    }).join('');
+  } else {
+    html = (ko ? current.koBody : current.zhBody).map(t => '<p>' + t + '</p>').join('');
+  }
+  mBody.className = 'modal-body';
+  mBody.innerHTML = '<div class="' + (ko ? 'ko' : 'zh') + '">' + html + '</div>';
+  initCarousels(mBody);
+  mBody.scrollTop = 0;
+  mBody.classList.remove('fade-swap');
+  void mBody.offsetWidth;
+  mBody.classList.add('fade-swap');
+
+  transBtn.classList.toggle('ko', ko);
+  transLabel.textContent = ko ? '번역' : '원문';
+}
+
+function closeModal(){
+  closeLightbox(true);
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    overlay.hidden = true;
+    current = null;
+  }, 380);
+  if (lastFocus){ lastFocus.focus({ preventScroll:true }); lastFocus = null; }
+}
+
+/* ---------- 灯箱：缩略图放大 / 视频播放 ---------- */
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+const lbVid = document.getElementById('lbVid');
+
+function openLightbox(type, src){
+  if (type === 'video'){
+    lbImg.hidden = true;
+    lbImg.removeAttribute('src');
+    lbVid.hidden = false;
+    lbVid.src = src;
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.pause();
+    lbVid.removeAttribute('src');
+    lbVid.hidden = true;
+    lbImg.hidden = false;
+    lbImg.src = src;
+  }
+  lb.hidden = false;
+  void lb.offsetWidth;
+  lb.classList.add('open');
+}
+
+function closeLightbox(immediate){
+  if (lb.hidden) return;
+  lb.classList.remove('open');
+  lbVid.pause();
+  lbVid.removeAttribute('src');
+  lbImg.removeAttribute('src');
+  const done = () => { lb.hidden = true; };
+  if (immediate) done();
+  else setTimeout(done, 300);
+}
+
+document.getElementById('lbClose').addEventListener('click', () => closeLightbox(false));
+lb.addEventListener('click', e => {
+  if (e.target === lb) closeLightbox(false);
+});
+
+mBody.addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (!t) return;
+  openLightbox(t.dataset.type, t.dataset.src);
+});
+
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) closeModal();
+});
+closeBtn.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!lb.hidden && lb.classList.contains('open')) { closeLightbox(false); return; }
+  if (overlay.classList.contains('open')) closeModal();
+});
+
+/* ---------- 翻译按钮 ---------- */
+transBtn.addEventListener('click', () => {
+  showingKo = !showingKo;
+  renderBody();
+});
+
+/* ---------- 星光 ---------- */
+function burstSparks(originEl){
+  const colors = ['#c76b88','#e7bccb','#f2dcc8','#a9b78d','#ffffff'];
+  let x = window.innerWidth / 2, y = window.innerHeight / 2;
+  if (originEl && originEl.getBoundingClientRect){
+    const r = originEl.getBoundingClientRect();
+    x = r.left + r.width / 2;
+    y = r.top + r.height / 2;
+  }
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const a = Math.random() * Math.PI * 2;
+    const d = 60 + Math.random() * 110;
+    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * d - 30).toFixed(0) + 'px');
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.background = colors[i % colors.length];
+    s.style.width = s.style.height = (4 + Math.random() * 5).toFixed(1) + 'px';
+    s.style.animationDelay = (Math.random() * .25).toFixed(2) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1400);
+  }
+}
+</script>
+</body>
+</html>
