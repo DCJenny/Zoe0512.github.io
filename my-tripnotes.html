@@ -445,6 +445,70 @@
   <!-- ===== 记录流：最新的在最上面，新记录复制整块插到 feed 最上方 ===== -->
   <main class="feed">
 
+    <!-- ====== 记录 006 · 中国 北京 ====== -->
+    <article class="post" data-lang="cn">
+      <div class="tape"></div>
+
+      <div class="post-head">
+        <div class="post-country">
+          <span class="country-cn" data-cn="中国" data-ko="중국">中国</span>
+          <span class="country-en">China</span>
+        </div>
+        <span class="post-no">no.006</span>
+      </div>
+
+      <p class="post-text">🏯🌸🌇</p>
+
+      <div class="grid g3">
+        <div class="cell" data-src="bja1.jpg">
+          <img src="bja1.jpg" alt="北京 城墙拱门">
+        </div>
+        <div class="cell" data-src="bja2.jpg">
+          <img src="bja2.jpg" alt="北京 门洞光影">
+        </div>
+        <div class="cell" data-src="bja3.jpg">
+          <img src="bja3.jpg" alt="北京 石阶上">
+        </div>
+        <div class="cell" data-src="bja4.jpg">
+          <img src="bja4.jpg" alt="北京 石兽雕像前">
+        </div>
+        <div class="cell" data-src="bja5.jpg">
+          <img src="bja5.jpg" alt="北京 石柱与古建">
+        </div>
+        <div class="cell" data-src="bja6.jpg">
+          <img src="bja6.jpg" alt="北京 石雕与金属兽">
+        </div>
+        <div class="cell" data-src="bja7.jpg">
+          <img src="bja7.jpg" alt="北京 天坛">
+        </div>
+        <div class="cell" data-src="bja8.jpg">
+          <img src="bja8.jpg" alt="北京 湖边长廊">
+        </div>
+        <div class="cell" data-src="bja9.jpg">
+          <img src="bja9.jpg" alt="北京 春樱与石桥">
+        </div>
+      </div>
+
+      <div class="tape t2"></div>
+
+      <div class="post-foot">
+        <span class="loc">
+          <svg viewBox="0 0 12 15" fill="none" aria-hidden="true">
+            <path d="M6 1.2c2.6 0 4.6 2 4.6 4.5C10.6 9 6 13.8 6 13.8S1.4 9 1.4 5.7C1.4 3.2 3.4 1.2 6 1.2z"
+                  stroke="#111110" stroke-width="1.2"/>
+            <circle cx="6" cy="5.6" r="1.6" stroke="#111110" stroke-width="1.1"/>
+          </svg>
+          <span data-cn="北京" data-ko="베이징">北京</span>
+        </span>
+        <span class="dot-sep">/</span>
+        <span class="date">2025.03</span>
+        <button class="lang-switch" aria-label="切换为韩文" aria-pressed="false" title="中 / 한">
+          <span class="on" data-lang-btn="cn">中</span><span data-lang-btn="ko">한</span>
+        </button>
+      </div>
+    </article>
+    <!-- ====== 记录 006 结束 ====== -->
+
     <!-- ====== 记录 005 · 中国 丽水 ====== -->
     <article class="post" data-lang="cn">
       <div class="tape"></div>
@@ -902,6 +966,7 @@
       }
       btn.setAttribute('aria-pressed', next === 'ko' ? 'true' : 'false');
       btn.setAttribute('aria-label', next === 'ko' ? '切换回中文' : '切换为韩文');
+
     });
   });
 </script>
