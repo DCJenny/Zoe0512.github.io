@@ -41,6 +41,7 @@
     min-height:100vh;overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
+  button,input,select,textarea{font-family:inherit;}
   .bg{position:absolute;left:0;right:0;top:0;height:100%;z-index:0;pointer-events:none;overflow:hidden;}
   .bg::after{content:"";position:absolute;inset:0;opacity:.22;
     background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
@@ -94,7 +95,7 @@
   /* ===== 开屏：水彩林间空地 ===== */
   .glade{position:relative;width:100%;max-width:1120px;margin:14px auto 0;aspect-ratio:1200/560;z-index:1;}
   .glade::before{display:none;}
-  .glade::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-1%;height:14%;z-index:5;pointer-events:none;
+  .glade::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-1%;height:14%;z-index:9;pointer-events:none;
     background:linear-gradient(180deg,rgba(251,245,232,0) 0%,rgba(251,245,232,.18) 38%,
       rgba(251,245,232,.5) 66%,rgba(251,245,232,.8) 88%,rgba(251,245,232,.95) 100%);}
   .glade .glow{position:absolute;inset:-30% -2%;z-index:0;pointer-events:none;
@@ -240,14 +241,14 @@
   .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:13px;
     font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a4947c;}
   .text[lang="ko"],.board .text[lang="ko"]{font-family:"Gaegu","ZCOOL KuaiLe",sans-serif;font-size:21px;line-height:1.95;letter-spacing:.005em;}
-  .sheet-head .d{font-family:Georgia,serif;font-size:18px;letter-spacing:.05em;color:#6f8260;}
+  .sheet-head .d{font-family:"ZCOOL KuaiLe","Gaegu",sans-serif;font-size:18px;letter-spacing:.05em;color:#6f8260;}
   .sheet-head .tm{font-size:14px;letter-spacing:.06em;color:#a4947c;}
   .sheet-head .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(160,145,115,.45),transparent);}
 
   /* ===== 小路 ===== */
   .trail-section{position:relative;z-index:2;padding:44px 0 0;overflow:visible;}
   .trail-head{text-align:center;margin-bottom:6px;}
-  .trail-head h2{font-family:Georgia,serif;font-weight:600;font-size:clamp(18px,3vw,23px);
+  .trail-head h2{font-family:"ZCOOL KuaiLe","Gaegu",sans-serif;font-weight:600;font-size:clamp(18px,3vw,23px);
     letter-spacing:.18em;color:#5d6c4d;}
   .trail-head p{margin-top:9px;font-size:11px;letter-spacing:.24em;color:var(--ink-mute);}
   #trail{position:relative;margin:8px auto 0;max-width:920px;}
@@ -329,7 +330,7 @@
     background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));}
   .hollow-head .ic{width:24px;height:22px;flex:0 0 auto;}
   .hollow-head .when{flex:1;min-width:0;font-size:15px;color:#6f8260;letter-spacing:.05em;}
-  .hollow-head .when b{font-family:Georgia,serif;font-size:18px;letter-spacing:.04em;margin-right:9px;}
+  .hollow-head .when b{font-family:"ZCOOL KuaiLe","Gaegu",sans-serif;font-size:18px;letter-spacing:.04em;margin-right:9px;}
   .hollow-head .when span{color:#9d907a;font-size:13.5px;letter-spacing:.1em;}
   .close{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(160,140,110,.4);
     background:rgba(255,255,255,.75);color:#8a7f6a;font-size:14px;cursor:pointer;
@@ -365,7 +366,7 @@
   .media.single .media-item img{height:auto;max-height:430px;object-fit:contain;background:transparent;}
   .media.single .media-item[data-type="video"]{aspect-ratio:3/4;background:#1c1c1a;}
   .media.single .media-item[data-type="video"] video{object-fit:contain;}
-  .media-item .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  .media-item .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:inherit;
     color:#fff;font-size:18px;background:rgba(0,0,0,.18);text-shadow:0 1px 6px rgba(0,0,0,.5);}
   audio{width:100%;margin:10px 0;}
   .board .text{font-size:17.5px;}
@@ -716,6 +717,12 @@
 <script>
 const ENTRIES = [
  {
+  "date": "20日",
+  "month": "12月",
+  "time": "19:45",
+  "html": "        <p class=\"text\">今天超市的萝卜好像变异了一样O.O</p>\n        <div class=\"media grid2\">\n          <div class=\"media-item\" data-type=\"img\" data-src=\"12201.jpg\">\n            <img src=\"12201.jpg\" alt=\"\">\n          </div>\n          <div class=\"media-item\" data-type=\"img\" data-src=\"12202.jpg\">\n            <img src=\"12202.jpg\" alt=\"\">\n          </div>\n        </div>"
+ },
+ {
   "date": "19日",
   "month": "12月",
   "time": "21:15",
@@ -982,6 +989,7 @@ const ENTRIES = [
 ];
 
 const koMap = {
+  "今天超市的萝卜好像变异了一样O.O": "오늘 마트에서 파는 무가 왠지 변이된 것 같아 O.O",
   "好像很久没有发语音条了，嘿嘿": "오랜만에 음성 메시지를 보내는 것 같네, 헤헤",
   "晚上吃的，冒菜，类似那种牛油锅底的火锅吧，这种都是煮好端上来的。因为太辣所以吃了好多米饭，现在还感觉肚子鼓鼓的……": "저녁엔 마오차이 먹었어. 우육탕 같은 화구 베이스 훠궈? 이런 건 다 끓여서 갖다주거든. 너무 매워서 밥을 엄청 먹었더니 아직도 배가 빵빵한 느낌……",
   "终于把这里打扮了一下吼吼~昨天突然有了灵感，所以就马上动手装修了一番~~顺眼多了🤓": "드디어 여기 좀 꾸몄어 우후훗~ 어제 갑자기 영감이 떠올라서 바로 손대서 인테리어했어~~ 훨씬 보기 좋아졌어🤓",
