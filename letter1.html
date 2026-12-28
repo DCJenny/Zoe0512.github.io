@@ -162,7 +162,7 @@ body.reading{overflow:auto;}
 .para-box:nth-of-type(even):hover{border-color:rgba(157,95,214,.32);background:rgba(249,243,255,.8);}
 .para-box p{
   font-size:15.5px;line-height:2.05;letter-spacing:.01em;
-  word-break:keep-all;text-align:justify;
+  word-break:keep-all;overflow-wrap:break-word;text-align:justify;
 }
 .para-box p + p{margin-top:10px;}
 .para-box.accent:nth-of-type(odd){border-left:3px solid rgba(77,111,216,.4);}
@@ -194,6 +194,7 @@ body.reading{overflow:auto;}
 .original p{
   font-family:var(--serif-zh);
   font-size:14px;line-height:1.95;color:#77748f;
+  word-break:normal;overflow-wrap:break-word;text-align:left;
 }
 .original p + p{margin-top:8px;}
 .original .orig-tag{
