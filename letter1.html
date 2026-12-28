@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두 사람에게 · 편지</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+:root{
+  --ink:#3c3a58;
+  --ink-soft:#6b6890;
+  --blue:#4d6fd8;
+  --violet:#9d5fd6;
+  --blue-light:#9fb4ef;
+  --violet-light:#c3a3ec;
+  --paper:#fdfdff;
+  --line:rgba(124,111,208,.14);
+  --serif-ko:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --serif-zh:'Noto Serif SC','Songti SC','SimSun',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--serif-ko);
+  color:var(--ink);
+  background:linear-gradient(160deg,#e6edfb 0%,#efe7fb 50%,#e4ebfa 100%);
+  min-height:100vh;
+  overflow:hidden;
+}
+body.reading{overflow:auto;}
+
+/* ===== 信封开屏 ===== */
+#envelope-scene{
+  position:fixed;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#e2eafb 0%,#eee4fb 50%,#e0e9fa 100%);
+  transition:opacity .9s ease,visibility .9s;
+}
+#envelope-scene.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.scene-star{position:absolute;color:var(--violet-light);opacity:.7;animation:twinkle 3.2s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.9);}50%{opacity:.85;transform:scale(1.08);}}
+.scene-title{
+  font-size:clamp(17px,2.6vw,22px);font-weight:600;letter-spacing:.14em;
+  color:var(--ink-soft);margin-bottom:34px;
+}
+.scene-title b{color:var(--blue);font-weight:700;}
+.envelope-wrap{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.envelope{
+  position:relative;width:min(340px,78vw);height:min(225px,52vw);
+  filter:drop-shadow(0 18px 34px rgba(91,107,214,.22));
+  transition:transform .5s ease;
+}
+.envelope-wrap:hover .envelope{transform:translateY(-6px);}
+.env-back{
+  position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(135deg,#dbe5fa,#e8ddf9);
+  border:1px solid rgba(124,111,208,.25);
+}
+.env-letter{
+  position:absolute;left:6%;right:6%;top:8%;bottom:10%;
+  background:var(--paper);border-radius:6px;
+  border:1px solid rgba(124,111,208,.18);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 1s cubic-bezier(.22,.9,.3,1) .55s;
+  z-index:2;
+}
+.env-letter span{font-size:13px;letter-spacing:.3em;color:var(--violet);}
+.env-front{
+  position:absolute;inset:0;border-radius:10px;z-index:3;
+  background:linear-gradient(150deg,#bccdf5 0%,#c8d7f8 100%);
+  clip-path:polygon(0 22%,50% 62%,100% 22%,100% 100%,0 100%);
+  border:1px solid rgba(124,111,208,.2);
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:56%;z-index:4;
+  background:linear-gradient(180deg,#cbb4f0,#d6c2f4);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .8s cubic-bezier(.5,.05,.4,1),z-index 0s .4s;
+}
+.env-seal{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;z-index:5;
+  background:radial-gradient(circle at 35% 30%,#a878e6,#5a63c9);
+  color:#f4f1ff;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 3px 10px rgba(91,80,190,.35);
+  transition:opacity .35s,transform .35s;
+}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1;}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4);}
+.envelope.open .env-letter{transform:translateY(-72%) scale(1.04);}
+.scene-hint{
+  margin-top:38px;font-size:13.5px;color:var(--ink-soft);letter-spacing:.1em;
+  animation:hintFloat 2.2s ease-in-out infinite;
+}
+@keyframes hintFloat{0%,100%{transform:translateY(0);opacity:.65;}50%{transform:translateY(-5px);opacity:1;}}
+
+/* ===== 信纸主体 ===== */
+#letter{
+  max-width:760px;margin:0 auto;padding:46px 18px 70px;
+  opacity:0;transform:translateY(26px);
+  transition:opacity 1.1s ease .15s,transform 1.1s ease .15s;
+}
+#letter.show{opacity:1;transform:none;}
+.paper{
+  position:relative;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 35px,rgba(77,111,216,.06) 35px,rgba(77,111,216,.06) 36px,transparent 36px,transparent 71px,rgba(157,95,214,.06) 71px,rgba(157,95,214,.06) 72px),
+    linear-gradient(180deg,#fdfdff 0%,#fbfaff 100%);
+  border:1px solid rgba(124,111,208,.16);
+  border-radius:14px;
+  box-shadow:0 14px 44px rgba(91,107,214,.14);
+  padding:clamp(26px,5vw,56px) clamp(18px,4.5vw,50px) clamp(34px,5vw,54px);
+}
+.paper::before{ /* 左侧信纸竖线 */
+  content:"";position:absolute;top:18px;bottom:18px;left:clamp(10px,2.6vw,26px);
+  width:1px;background:rgba(139,111,216,.14);
+}
+.corner-art{position:absolute;color:var(--violet-light);pointer-events:none;}
+.corner-art.tl{top:14px;left:16px;color:var(--blue-light);}
+.corner-art.br{bottom:14px;right:16px;transform:rotate(180deg);color:var(--violet-light);}
+
+.letter-head{text-align:center;margin-bottom:10px;}
+.letter-head .to{
+  font-size:clamp(22px,3.4vw,28px);font-weight:700;letter-spacing:.06em;
+  background:linear-gradient(90deg,var(--blue),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.letter-head .from{margin-top:8px;font-size:13px;color:var(--ink-soft);letter-spacing:.16em;}
+.head-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 6px;color:var(--violet-light);}
+.head-divider .rule{height:1px;width:min(120px,26%);background:linear-gradient(90deg,transparent,var(--violet-light));}
+.head-divider .rule:last-child{background:linear-gradient(90deg,var(--violet-light),transparent);}
+.usage-note{
+  text-align:center;font-size:12px;color:#9a97b8;margin-bottom:26px;line-height:1.7;
+}
+.usage-note .demo-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;border-radius:50%;font-size:9.5px;
+  border:1px solid rgba(124,111,208,.35);color:var(--violet);
+  vertical-align:-3px;margin:0 2px;background:#fff;
+}
+
+/* ===== 段落文本框 ===== */
+.para-box{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px 34px 16px 18px;
+  margin-bottom:14px;
+  transition:border-color .3s,background .3s;
+}
+/* 蓝紫相间：段落框一蓝一紫交替 */
+.para-box:nth-of-type(odd){
+  background:rgba(240,245,255,.55);
+  border-color:rgba(77,111,216,.16);
+}
+.para-box:nth-of-type(even){
+  background:rgba(249,243,255,.55);
+  border-color:rgba(157,95,214,.16);
+}
+.para-box:nth-of-type(odd):hover{border-color:rgba(77,111,216,.32);background:rgba(240,245,255,.8);}
+.para-box:nth-of-type(even):hover{border-color:rgba(157,95,214,.32);background:rgba(249,243,255,.8);}
+.para-box p{
+  font-size:15.5px;line-height:2.05;letter-spacing:.01em;
+  word-break:keep-all;text-align:justify;
+}
+.para-box p + p{margin-top:10px;}
+.para-box.accent:nth-of-type(odd){border-left:3px solid rgba(77,111,216,.4);}
+.para-box.accent:nth-of-type(even){border-left:3px solid rgba(157,95,214,.4);}
+
+/* 迷你翻译按钮 */
+.toggle-btn{
+  position:absolute;top:9px;right:9px;
+  width:19px;height:19px;border-radius:50%;
+  background:rgba(255,255,255,.85);
+  font-size:10px;line-height:1;
+  font-family:var(--serif-zh);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .25s;padding:0;
+}
+.para-box:nth-of-type(odd) .toggle-btn{border:1px solid rgba(77,111,216,.35);color:#7288d2;}
+.para-box:nth-of-type(even) .toggle-btn{border:1px solid rgba(157,95,214,.35);color:#a478cf;}
+.para-box:nth-of-type(odd) .toggle-btn:hover{border-color:var(--blue);color:var(--blue);transform:scale(1.15);}
+.para-box:nth-of-type(even) .toggle-btn:hover{border-color:var(--violet);color:var(--violet);transform:scale(1.15);}
+.para-box:nth-of-type(odd) .toggle-btn.on{background:var(--blue);border-color:transparent;color:#fff;}
+.para-box:nth-of-type(even) .toggle-btn.on{background:var(--violet);border-color:transparent;color:#fff;}
+/* 原文区域 */
+.original{
+  display:none;margin-top:12px;padding-top:12px;
+  border-top:1px dashed rgba(124,111,208,.22);
+}
+.original.visible{display:block;animation:fadeSlide .4s ease;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
+.original p{
+  font-family:var(--serif-zh);
+  font-size:14px;line-height:1.95;color:#77748f;
+}
+.original p + p{margin-top:8px;}
+.original .orig-tag{
+  font-family:var(--serif-zh);font-size:10.5px;color:#b0abc9;
+  letter-spacing:.2em;margin-bottom:6px;display:block;
+}
+
+.section-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0;color:var(--violet-light);opacity:.85;}
+#paragraphs .section-divider:nth-of-type(odd){color:var(--blue-light);}
+#paragraphs .section-divider:nth-of-type(even){color:var(--violet-light);}
+.section-divider .rule{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--violet-light));}
+.section-divider .rule:last-child{background:linear-gradient(90deg,var(--violet-light),transparent);}
+
+.letter-foot{text-align:center;margin-top:30px;color:var(--violet-light);}
+.foot-note{margin-top:12px;font-size:12px;color:#a5a2c0;letter-spacing:.14em;}
+
+@media (max-width:520px){
+  .para-box{padding:14px 30px 14px 14px;}
+  .para-box p{font-size:14.5px;line-height:2;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 视图：信封开屏 ===== -->
+<div id="envelope-scene" role="button" tabindex="0" aria-label="편지 봉투 열기">
+  <svg class="scene-star" style="top:14%;left:16%;color:var(--blue-light)" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+  <svg class="scene-star" style="top:22%;right:14%;animation-delay:.8s;color:var(--violet-light)" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>
+  <svg class="scene-star" style="bottom:18%;left:22%;animation-delay:1.5s;color:var(--violet-light)" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>
+  <svg class="scene-star" style="bottom:24%;right:20%;animation-delay:2.2s;color:var(--blue-light)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>
+  <div class="scene-title"><b>두 사람</b>에게 편지가 도착했어요</div>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter"><span>TO YOU</span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">✦</div>
+    </div>
+  </div>
+  <div class="scene-hint">봉투를 눌러 열어 보세요</div>
+</div>
+
+<!-- ===== 视图：信纸正文 ===== -->
+<main id="letter" aria-hidden="true">
+  <div class="paper">
+    <svg class="corner-art tl" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M6 30 Q6 6 30 6"/><path d="M12 34 Q12 12 34 12" opacity=".55"/>
+      <path d="M40 8l1.6 4.4L46 14l-4.4 1.6L40 20l-1.6-4.4L34 14l4.4-1.6z"/>
+      <circle cx="52" cy="26" r="1.6"/><circle cx="24" cy="46" r="1.4"/>
+    </svg>
+    <svg class="corner-art br" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M6 30 Q6 6 30 6"/><path d="M12 34 Q12 12 34 12" opacity=".55"/>
+      <path d="M40 8l1.6 4.4L46 14l-4.4 1.6L40 20l-1.6-4.4L34 14l4.4-1.6z"/>
+      <circle cx="52" cy="26" r="1.6"/><circle cx="24" cy="46" r="1.4"/>
+    </svg>
+
+    <header class="letter-head">
+      <div class="to">두 사람에게</div>
+      <div class="from">중국에서, 두 사람을 응원하는 한 팬이</div>
+    </header>
+    <div class="head-divider">
+      <span class="rule"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>
+      <span class="rule"></span>
+    </div>
+    <p class="usage-note">이 편지는 한국어로 먼저 보여 드려요.<br>문단 오른쪽 위의 작은 <span class="demo-btn">原</span> 버튼을 누르면 그 문단의 중국어 원문을 바로 볼 수 있어요.</p>
+
+    <div id="paragraphs"></div>
+
+    <div class="section-divider">
+      <span class="rule"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+      <span class="rule"></span>
+    </div>
+    <footer class="letter-foot">
+      <svg width="46" height="34" viewBox="0 0 48 36" fill="none" stroke-width="1.2">
+        <path d="M4 18L44 4l-12 28-8-11z" stroke="var(--blue-light)"/><path d="M24 21L44 4" stroke="var(--violet-light)"/><path d="M24 21l-2 9 5-6" opacity=".7" stroke="var(--violet-light)"/>
+        <path d="M4 28h9M2 32h7" opacity=".5" stroke="var(--blue-light)"/>
+      </svg>
+      <div class="foot-note">— 다음 편지에서 계속 —</div>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* ===== 段落数据：ko = 韩语译文（默认显示），zh = 中文原文 ===== */
+const PARAS = [
+{ko:[
+"사실 저는 제 덕질 멘탈이 꽤 평온한 편이라고 늘 생각해 왔어요. 전에 좋아했던 그룹들은 팬덤 싸움이 유난히 심했거든요. 그룹 안에서든 밖에서든요. 비슷비슷한 수법도 하도 많이 봤고, 말이 어디까지 악랄해질 수 있는지도 봤고요…… 분명 진작에 강 건너 불구경하는 마음가짐이 몸에 배 있었는데……"
+],zh:[
+"其实我一直觉得自己追星的心态挺平稳的。之前喜欢的那些团，粉圈打架都特别厉害，不管是团内还是团外；见过这么多大同小异的套路，也见识过言语可以恶毒到什么地步……明明早就练出了一身隔岸观火的心态……"
+]},
+{ko:[
+"그런데 이번에는 조금 다른 구석이 있어요. 아무리 곰곰이 되짚어 봐도, 예전에 덕질할 때는 주변 팬덤이 두 사람에게 그렇게까지 강한 통제욕을 갖고 있진 않았던 것 같거든요……",
+"아마 팬덤의 성격이 달라서일 수도 있고, 어쩌면 제가 나이가 들어서일지도요. 시대가 “진보”하고 있으니까요……"
+],zh:[
+"不过这次，是有不一样的地方的，因为我再怎么回想也觉得，之前追星的时候，貌似周围的粉丝群体对正主并没有那么强的控制欲……",
+"不过可能圈子的性质有不同吧，也有可能，我老了，时代在“进步”……"
+]},
+{ko:[
+"아무튼 제가 내린 결론은 이래요. 애초부터 악의를 품고 불순한 목적으로 온갖 방법을 동원해 두 사람을 공격하고 비방하는 사람들보다, 입으로는 사랑한다, 응원한다면서 순식간에 자기가 지금까지 느껴 왔던 모든 것을 뒤집어엎고 심지어 상처 주는 말까지 내뱉는 사람들이 저를 더 아프고 답답하게 만들어요. (와, 길고 어려운 문장. 번역이 정확할지 모르겠네요 ㅋㅋㅋㅋ)"
+],zh:[
+"总之我能得出的结论就是，比起那些本身就怀揣着恶意、抱有不纯的目的而去想方设法地攻击污蔑你们的人，那些原本口口声声说爱你们支持你们但是在转眼间就能推翻自己一直以来感受到的一切，甚至还说出伤人的话的人，更加令我感到痛心和不解。（哇，长难句，不知道能不能翻译准哈哈哈哈）"
+]},
+{ko:[
+"좋아요, 앞은 전부 서론이었고 이제부터 본론이에요. 아래 이야기들은 원래 그 편지에 쓰려고 했던 말들이에요. 그런데 자수할게요, 그 편지는 계속 별 진전이 없었어요…… 제일 처음 써 둔 부분은 시효가 좀 지나기도 했고, 새로운 생각에 덮인 부분도 있을 수 있어서 다시 정리해야 해요. 그래도 이 말들은 최대한 빨리 들려주고 싶었어요. 제 감상을 바탕으로, 두 사람이 자주 하는 말 두 가지에 답해 보려고 해요."
+],zh:[
+"好吧，前面都是导语，接下来是正文。下面这些话原本是想写进那封信里的，但是，我自首，那封信一直没啥大的进展……最早写下的部分也有些过了时效，可能有些也被新的想法覆盖了，所以得再梳理梳理。不过这些话我想尽早说给你们听，我想从我的感受，回应一下你们常说的两句话。"
+]},
+{ko:[
+"첫 번째는, 두 사람은 늘 자기가 이런 사랑을 받아도 되는 존재인지 확신이 안 선다고 하잖아요. 그리고 항상 자기에게 아직 부족한 점이 많다는 식으로 인정하고 어쩌고저쩌고…… 하는 것 같기도 하고요."
+],zh:[
+"首先就是，你们经常说自己不确定自己是否真的配得上这样的喜欢啥啥的，还有，好像也总是在承认自己还有很多不足巴拉巴拉……"
+]},
+{ko:[
+"먼저 앞의 질문에 답할게요. 의심하지 마세요. 두 사람은 정말 이 모든 것을 받을 자격이 있어요. 이 사랑과 행복을 마음 편히 누리면 돼요. 아니, 그 이상을 누릴 자격도 있어요…… 이 세상에는(원래는 “이 바닥”이라고 쓰려 했는데, 그 한정어를 빼도 말이 되는 것 같네요) 아주 나쁜 녀석들이 많거든요. 제가 보기에 행복할 자격이 없는 사람들이, 아무런 거리낌 없이 부끄러움도 없이 행복을 누리고 있어요. 행복이 그런 사람들한테 흘러가느니, 두 사람 같은 사람들한테 더 많이 흘러가는 게 훨씬 낫죠."
+],zh:[
+"先回答前一个问题：不要怀疑，你们真的值得这一切。你们完全可以坦然地享受这些爱意和幸福，甚至值得更多……因为这世界（本来想说的是这个圈子，但是好像不加这个限定词也成立）上有很多很坏的家伙，是我觉得没有资格幸福的人，也一直心安理得地、毫不惭愧地享受着呢，与其让幸福流向这些人，那肯定不如更多地流向你们这样的人。"
+],accent:true},
+{ko:[
+"두 사람이 어떤 사람이냐고요? 전에도 감탄을 담은 말은 많이 했지만, 혹시 그게 그냥 피상적인 칭찬으로, 깊이 생각하지 않고 아무렇게나 툭 던진 말로 들릴까 봐, 제가 왜 그렇게 생각하는지 그 이유도 꼭 나누고 싶었어요."
+],zh:[
+"你们是什么样的人呢？之前我也说过很多表达欣赏的话，但怕你们觉得那只是很浅层的一些赞扬，是我没有经过深度思考就随便说出口的，所以我一直想着，得把我这么想的缘由也跟你们分享一下。"
+]},
+{ko:[
+"처음으로 제 마음을 움직인, 그리고 가장 마음을 울린 지점은, 두 사람이 팬들에게 돈을 뜯어내려는 부류가 아니라는 걸 발견한 거예요. 눈앞의 뜬이익을 탐하지 않고, 일을 할 때 멀리 내다보죠. 게다가 기부도 하고, 주변 사람들한테도 참 후하고요. 이런 데서 두 사람이 돈으로 자신의 득실을 재는 사람이 아니라는 게 보여요. 솔직히 많은 사람들의 마음이 추악해지는 핵심 원인은 결국 돈, 아니 아주 표면적인 이익 때문인 경우가 많잖아요. 그런데 두 사람은 이 특성들을 모두 갖추고 있으니, 저는 이미 기본적으로 확신했어요 — 두 사람은 제가 따라갈 만한 사람들이라고요."
+],zh:[
+"首先第一次触动到我的，也是最打动我的点，应该就是发现你们都不是那种想靠粉丝捞钱的人，且不图一时的浮利、做事有长远的考虑。加上你们会捐款，对身边的人又很大方，这其中就能看出你们不是会用金钱去衡量自己得失的人。讲真，我感觉很多人内心变得丑恶，核心原因往往都是因为钱，或者说是为了那些很浮于表面的利益。所以你们能聚齐上述几点特质，我就已经基本确定了——你们是值得我去追随的人。"
+]},
+{ko:[
+"그리고 두 사람을 보기 시작하면서 인터뷰, 라이브, 과거 영상 발굴 같은 자료들도 많이 챙겨 봤잖아요. 그러다 발견한 게, 가끔 두 사람이 표현하는 어떤 관점이나 인생에 대한 태도를 보면 문득 이런 느낌이 들어요 — 청중의 입장에서 그 말에 동의하는 게 아니라, 그 말이 제 입에서도 나올 법한 말처럼 느껴지는 거예요. 이 둘의 차이를 아실지 모르겠는데, 후자는 그 순간 제 가치관과 두 사람의 가치관이 공명하는 것 같은 느낌이에요. 그래서 저에게는 사실 이런 생각이 늘 있었어요. 두 사람의 어떤 면이 저랑 꽤 닮았다고요. (죄송, 여기서 제가 주체가 돼서 이야기했네요 ㅋㅋ) 그리고 저는 사실 제 사람됨에 대해 늘 긍정적으로 생각해요. (또 죄송, 이 말 좀 나르시시즘처럼 들리죠 ㅋㅋㅋㅋㅋ) 그러니까 종합해 보면, 저와 닮은 사람이니 분명 괜찮은 사람들이겠죠."
+],zh:[
+"再者就是，从关注你们开始，我也在看很多比如采访、直播、考古视频等等这些物料嘛。然后我就发现，有时候你们表达的一些观点或者说人生态度，会让我突然有那样一种感觉——不是从听众的角度对这些话产生了认同，而是感觉这些话也是会从我的口中说出来的。不知道你们懂没懂这两者之间的区别，就是，后者是那种，在那一瞬间好像我的价值观和你们的价值观发生了共鸣一样。所以我其实一直还有一个想法，就是我感觉你们有些地方和我挺像的（不好意思，这里以我自己为主体叙事了哈哈）。然后呢，我其实对自己的为人是一直报以肯定态度的（再次不好意思，这话听上去有点自恋了哈哈哈哈哈）。所以，综上所述，和我相似的人，那肯定不会差啊。"
+]},
+{ko:[
+"마지막으로 하고 싶은 말. 어디선가 이런 말을 봤어요. 사람은 자신의 “이상적인 자아”와 닮은 사람에게 끌린다고요. 다시 말해, 두 사람에게는 제가 무척 동경하지만 제게는 아직 없는 것들이 있어요. 사랑하는 일을 위해 부딪치고 노력할 용기, 실패조차 겁내지 않는 마음, 벽에 부딪힌 뒤에도 계속 버텨 나가는 끈기요. 저에게는 그런 용기가 없어요. 그래서 지금 두 사람이 이렇게 제 눈앞에 나타나 있다는 걸 보면, 여기까지 오는 길이 분명 쉽지 않았을 거라는 걸 알아요. 그래도 끝까지 버텨 줘서 정말 고맙고, 가능한 모든 기회를 붙잡아 줘서 고마워요 — 그렇지 않았다면 저는 두 사람의 존재조차 알지 못했을 테니까요. 좋아하는 일을 하겠다고, 가고 싶은 길을 가겠다고 결심하는 것, 게다가 그 길이 험난하리라는 걸 처음부터 예상했고, 어쩌면 명확한 방향조차 없이 스스로 계속 더듬어 가야 하는 길인데 — 감히 그런 길에 첫발을 내딛는 건 정말 대단한 일이라고 생각해요."
+],zh:[
+"最后想说的一点。有句话好像是这么说的，人会被与自己“理想自我”相似的人所吸引。也就是说，你们身上有我很向往、但我自己还不具备的东西：你们敢为自己热爱的事情去拼搏、去努力，甚至不害怕失败，且在碰壁之后还有继续坚持下去的恒心。我没有这样的勇气。所以看着你们现在能这样出现在我眼前，我知道你们一路走来肯定很不容易，但真的很感谢你们坚持下来，也感谢你们抓住了一切有可能的机会——不然我大概也没有办法知道你们的存在。下定决心去做自己喜欢的事、走自己想走的道路，而且这条道路的坎坷从一开始就预料到了，甚至可能都没有一个明确的方向，只能靠自己去不断摸索——敢于在这样的路上迈出自己的脚步，我觉得真的很不容易。"
+]},
+{ko:[
+"저는 제 안목을 믿는 편이고, 제 판단을 의심하는 일도 드물어요. 두 사람 모두 아름다운 사람들이라고 인정한 뒤로는, 두 사람이 내리는 모든 선택에는 나름의 고려가 있다고 생각해요. “전체를 모르면 평가하지 않는다”는 아주 옳은 원칙이라고 늘 생각해 왔는데, 대부분의 사람들은 이걸 모르는 것 같더라고요. 그래서 두 사람의 선택이 옳으냐 그르냐로 고민한 적이 없어요. 제 시점에서는 판단할 수 없는 일이니까요. 하지만 두 사람의 선택은 출발점이 분명 선하다는 건 확신할 수 있어요. 설령 그 선택이 결국 나쁜 결과로 이어졌다 해도, 그건 중간에 다른 요인들이 작용한 거예요. 두 사람이 통제할 수 없는 요인들이죠. 그러니 두 사람이 그 결과에 책임질 필요도 없고, 책임져서도 안 돼요. 그런 일로 스스로를 의심할 필요는 더더욱 없고요."
+],zh:[
+"我很相信自己的眼光，也很少质疑自己的判断。在我认定你们两个都很美好之后，你们所做的一切选择，在我这里，都是有你们自己的考量的，我一直觉得“未知全貌，不予置评”是一个很正确的原则，但是貌似大部分人都不懂这一点。所以对于你们的选择，我从不纠结是对还是错，因为从我的视角肯定是无法判断这些的，但是我能肯定你们做出的选择肯定出发点都是好的，那么即使这个选择最终可能导致了不好的结果，那也是中间有些其他的因素在作祟，那些因素都不是你们能控制的，所以你们也不必，且不该为其负责，更不用因此怀疑自己。"
+],accent:true},
+{divider:true},
+{ko:[
+"이제 뒷이야기로 넘어가 볼게요. “우리는 아직 부족한 게 많아요.” 이것도 두 사람이 입에 달고 사는 말 같네요.",
+"물론 사람이면 누구나 부족함이 있죠. 그 말 자체는 아무 문제없어요. 두 사람이 그 말을 하는 것도 문제없고요. 팬들에게 겸손함과 진심이 보이니까요. 그런데 그 말이 나오는 타이밍이, 하필 팬덤이 막 크게 흔들린 직후일 때가 많은 것 같아요. 그래서 저도 모르게 이런 생각이 들어요. 혹시 팬들 사이의 싸움에서 생긴 책임의 일부를, 두 사람이 스스로 떠안고 있는 건 아닌가? 아니라면 제일 좋고요. 만약 그렇다면 — 앞으로는 절대 안 돼요! 🫵",
+"위에서 한 말, 전부 새겨들으세요! 🫵"
+],zh:[
+"这就说到后半茬了。“我们还有很多不足”，这好像也是你们常挂在嘴边的话。",
+"当然，是个人都有不足，这话本身没毛病，你们说这话也没毛病，让粉丝能看到你们的谦逊和真诚。不过好像这句话出现的时机，好像经常会是在刚刚经历了粉圈动荡之后，这让我不禁想，你们是不是还是把粉丝之间发生斗争的一些责任，揽了一部分到了自己身上？如果没有的话，那是最好；如果有的话——以后可不许了！🫵",
+"上面说的话都听进去嗷！🫵"
+]},
+{ko:[
+"왜 두 사람은 여기서 자책하고 있는데, 정작 뒤에서 일을 꾸민 못된 사람들은 몰래 숨어서 이익을 챙기고 있는 거예요?",
+"이런 일에 누가 나서서 책임질 수 있는 건 아니에요. 꼭 따지자면, 자기 판단력을 잃고 맹목적으로 남들을 따라간 사람들이 자기 행동에 스스로 책임져야 하는 거죠. 다들 스스로 생각하는 사람이잖아요. 덕질을 한다고 머리까지 두고 오면 어떡해요."
+],zh:[
+"凭什么你们在这自责，而真正从中作梗的有心之人反而在躲在背后偷偷获益呢。",
+"这种事情，没有谁能站出来负责，真要说的话，那也是那些丧失了自己的判断力、盲目跟风从众的人，自己该为自己的行为负责。都是有自主意识的人了，怎么追个星还把脑子追丢了呢。"
+]},
+{ko:[
+"중국 팬덤 생태계는 원래 기형적이에요. 인구가 워낙 많아서, 그 거대한 인구수 덕분에 이익만 좇는 사람들이 곳곳에서 틈을 찾아낼 수 있거든요. 뭐, 그것도 그 사람들 능력이겠죠. 인터넷의 정보 전파가 너무 빠르다는 폐해를 이용하고, 덕질하는 사람들의 아직 미성숙한 판단력을 이용해서, 그렇게 온 팬덤에 더러운 흔적을 남기고 있어요. (이걸 뒷받침하는 또 다른 예가 암표예요. 제가 알기로 다른 나라의 암표상들은 중국만큼 날뛰지는 않거든요……)"
+],zh:[
+"中国粉圈生态本就畸形，因为人口实在是太多了，如此庞大的人群基数让一些唯利是图的人在各个角落都能找到可乘之机，当然这也是他们的本事，他们一边利用互联网信息传播过快的弊端，一边利用追星的人群还不够成熟的自主判断力，就这样在各个圈子里留下肮脏的手笔。（这里有另一个可以佐证的例子，就是黄牛票了，据我所知其他国家的黄牛也没有我们国家的这么猖狂……）"
+]},
+{ko:[
+"맞아요, 모든 팬덤이 그래요. 우리 팬덤만 그런 게 아니에요. 이걸 가장 강하게 느꼈을 때는, 샤오홍슈에서 텍스트만으로 표지를 만든 게시물이 자주 떠서예요. 표지를 보고 처음엔 두 사람 얘기인 줄 알았거든요. 그런데 들어가서 댓글창을 슥슥 내려 보면, 아, 다른 집 얘기구나, 하게 되는 거예요. 이렇게 문을 잘못 찾아드는 일이 정말 여러 번 있었어요. 게다가 매번 다른 문으로 들어가요. 어떤 건 두 사람처럼 BL 드라마 커플이고, 어떤 건 남녀 커플, 요즘 중국에서 인기 있는 예능 커플, e스포츠 판도 있고요…… 우리 집만 그런 게 아니라 다른 집 팬들이 우리 문으로 잘못 들어오는 일도 있어요."
+],zh:[
+"是的，是各个圈子，不只是我们粉圈这样。这样的感受最强烈时候，就是我经常在小红书上刷到那种纯文字作封面的帖子，看封面我第一反应，说的是你们，然后等我点进去之后，往下划拉划拉评论区，就发现，啊，这是别家的。这种走错门的情况发生过好多好多次，甚至每次串的还是不同的门，有的也和你们一样是bl影视剧cp，有的是bg，有最近中国很火的综艺里的cp，还有电竞圈的……这种情况不是个例，还有别家粉丝走错到我们家的。"
+]},
+{ko:[
+"그러니까 어느 팬덤이든 싸워요. 심지어 싸울 때 쓰는 말투며 논리도 다 비슷비슷하죠. 결국 빠른 속도의 인터넷이 사람들로 하여금 차분히 다시 생각해 보지 않게 만들고, 뒤에서는 보이지 않는 손들이 계속 부채질하니, 그 두 요인이 합쳐져 필연적인 결과가 되는 거예요. 그러니 싸우든 안 싸우든, 무엇으로 싸우든, 그 중심에 누가 있는지는 별로 상관이 없어요. 두 사람은 이런 상황 때문에 미안해하거나 스스로 마음을 갉아먹을 필요가 전혀 없어요."
+],zh:[
+"所以说，每个圈子都会吵，甚至吵来吵去的话术，都大同小异。说到底，这就是快节奏的网络让人不愿意再静下来想一想，再加上背后那些无形的手一直在推波助澜，两个因素合在一起，就成了必然的结果。所以吵或不吵、吵什么，跟话题中心是谁没多大关系，你们完全不用为这样的情况而感到抱歉或是内耗。"
+],accent:true},
+{ko:[
+"그리고 요즘은 인터넷에서 말 한마디의 비용이 너무 싸잖아요. 자기 말에 실제 책임을 질 필요가 없으니, 제멋대로 옳다고 믿고 아무 말이나 내뱉는 사람들이 많이 생겨나요. 그 사람들의 말은 사실을 서술하는 것도 아니에요. 대부분 그냥 감정 배설이죠. 어디서 주워들은, 자기한테 맞는 말들을 아무렇게나 짜깁기해 놓고 황당한 결론을 툭 던져요 — 그런 말은 더더욱 신경 쓸 필요 없어요. 두 사람도 분명 알 테니까요. 그 사람들 입속의 “두 사람”은 진짜 두 사람이 아니라는 걸요. 물론 억울한 마음은 어쩔 수 없겠죠. 그냥 뇌가 정상적으로 돌아가는 사람들의 말을 더 많이 보면 돼요. 믿어 주고 남아 있는 사람들도 적지 않아요. 어떤 사람들의 사고 능력은 우리와 아예 차원이 달라서, 그건 어쩔 수 없는 거예요. (이건 저 자신에게 하는 훈계이기도 해요 ㅋㅋ 요 며칠 저도 몇 번이나 정말 참지 못하고 한마디 하고 싶었어요. 입력창에 글까지 한가득 쳤다가, 마지막엔 결국 다 지우고 안 보냈어요. 차원이 다른 생물과 소통하겠다고 집착할 필요가 없겠다는 생각이 들어서요.)"
+],zh:[
+"另外，因为现在在网上发言成本太低了，所有人都不用为自己说的话负什么实际责任。所以也就冒出来很多自己为是、信口开河的人。他们那些话，也谈不上是在陈述什么事实，多数只是在发泄情绪，不知道从哪东拼西凑了一堆自己觉得正确的说法，就敢下一个莫名其妙的定论——这类话就更不必去在意了，因为你们自己肯定也清楚，他们口中描述的“你们”并不是真正的你们。当然会感到委屈是难免的，多看看大脑正常的人的发言就行了，信任你们、留下来的人也不少，有些人的思考能力和我们实在不在一个维度，那也没办法。（这话也是我对自己的告诫哈哈，这两天有过几次我实在忍不住想开麦了，输入框里都打了一堆字了，最后想想还是删完了没发出去，感觉自己没必要执着于试图和不同维度的生物沟通）。"
+]},
+{ko:[
+"아마 제가 이렇게 많이 말해도, 두 사람은 여전히 이런 믿음을 감당할 수 있을지 고민하겠죠. ㅋㅋ 뭐, 그렇다면 저도 어쩔 수 없죠. 아무튼 저는 정말 확실히, 이렇게 생각하니까요. 이건 두 사람과 이어진 뒤에 생긴 편애가 아니에요. 아주 오래전부터 제가 인정해 온 사실이에요."
+],zh:[
+"可能我说了这么多，你们还是会想，自己接得住这样的信任吗。哈哈，那我也不管了，反正我确确实实就是这么想的。这也不是和你们建立联系之后才产生的偏爱，这都是在很早之前我就认定的事实。"
+]},
+{ko:[
+"사실 아직 다 못 썼어요. 두 번째 말이 아직 남았는데…… 그건 다음에 계속할게요. 저 먼저 자야겠어요. 이 부분은 내일 아침에 일어나서 보낼게요. 너무 졸려요 (～﹃～)~zZ"
+],zh:[
+"其实还没写完，还有第二句话……那个下次继续吧，我要先睡了，这部分我明早醒了再发出来，困死我了(～﹃～)~zZ"
+]}
+];
+
+/* ===== 渲染段落 ===== */
+const wrap = document.getElementById('paragraphs');
+PARAS.forEach((item, i) => {
+  if (item.divider) {
+    const d = document.createElement('div');
+    d.className = 'section-divider';
+    d.innerHTML = '<span class="rule"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span class="rule"></span>';
+    wrap.appendChild(d);
+    return;
+  }
+  const box = document.createElement('section');
+  box.className = 'para-box' + (item.accent ? ' accent' : '');
+
+  const btn = document.createElement('button');
+  btn.className = 'toggle-btn';
+  btn.type = 'button';
+  btn.textContent = '原';
+  btn.title = '중국어 원문 보기 / 숨기기';
+  btn.setAttribute('aria-label', '이 문단의 중국어 원문 보기 또는 숨기기');
+  btn.setAttribute('aria-expanded', 'false');
+
+  const orig = document.createElement('div');
+  orig.className = 'original';
+  orig.innerHTML = '<span class="orig-tag">中文原文</span>' + item.zh.map(t => '<p>' + t + '</p>').join('');
+
+  btn.addEventListener('click', () => {
+    const visible = orig.classList.toggle('visible');
+    btn.classList.toggle('on', visible);
+    btn.textContent = visible ? '✓' : '原';
+    btn.setAttribute('aria-expanded', String(visible));
+  });
+
+  box.innerHTML = item.ko.map(t => '<p>' + t + '</p>').join('');
+  box.appendChild(orig);
+  box.appendChild(btn);
+  wrap.appendChild(box);
+});
+
+/* ===== 拆信动画 ===== */
+const scene = document.getElementById('envelope-scene');
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+let opened = false;
+
+function openLetter(){
+  if (opened) return;
+  opened = true;
+  envelope.classList.add('open');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t1 = reduce ? 0 : 1500;
+  const t2 = reduce ? 0 : 2100;
+  setTimeout(() => {
+    scene.classList.add('gone');
+    document.body.classList.add('reading');
+    letter.classList.add('show');
+    letter.setAttribute('aria-hidden', 'false');
+    window.scrollTo(0, 0);
+  }, t1);
+  setTimeout(() => { scene.style.display = 'none'; }, t2 + 900);
+}
+scene.addEventListener('click', openLetter);
+scene.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+});
+</script>
+</body>
+</html>
