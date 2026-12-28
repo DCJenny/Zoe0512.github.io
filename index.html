@@ -366,6 +366,44 @@
   .board .text{font-size:17.5px;}
   .board .media.single{max-width:290px;}
 
+  /* ===== 信件信封跳转卡（浅蓝信封·淡紫翻盖·紫圆火漆） ===== */
+  .board .mail-envelope{position:relative;display:block;width:min(300px,80%);margin:26px auto 38px;
+    aspect-ratio:3/2;border-radius:14px;text-decoration:none;cursor:pointer;
+    box-shadow:0 18px 34px -16px rgba(116,100,196,.55),0 4px 10px -6px rgba(116,100,196,.30);
+    transition:transform .35s cubic-bezier(.2,1.1,.3,1),box-shadow .35s ease;}
+  .board .mail-envelope:hover{transform:translateY(-5px) rotate(-.5deg);
+    box-shadow:0 26px 42px -16px rgba(116,100,196,.62),0 6px 14px -6px rgba(116,100,196,.34);}
+  .board .mail-envelope:active{transform:translateY(-1px) scale(.99);}
+  .env-body{position:absolute;inset:0;border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,#ffffff,#f2f0ff);}
+  .env-front{position:absolute;inset:0;
+    background:linear-gradient(160deg,#c8d9f8 0%,#b3c8f2 100%);
+    clip-path:polygon(0 23%,50% 61%,100% 23%,100% 100%,0 100%);}
+  .env-flap{position:absolute;inset:0;
+    background:linear-gradient(180deg,#d2c2f3 0%,#bda8ec 100%);
+    clip-path:polygon(0 0,100% 0,50% 50%);}
+  .env-letter{position:absolute;top:46%;z-index:3;transform:translateY(-50%);
+    font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500;
+    color:#a590e2;line-height:1;user-select:none;}
+  .env-l{right:calc(50% + 30px);}
+  .env-r{left:calc(50% + 30px);}
+  .env-seal{position:absolute;left:50%;top:50%;z-index:4;width:52px;height:52px;border-radius:50%;
+    transform:translate(-50%,-50%);display:grid;place-items:center;
+    background:radial-gradient(circle at 36% 30%,#a78fee 0%,#8468dd 48%,#684dc4 100%);
+    box-shadow:0 7px 13px -3px rgba(80,60,170,.55),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -4px 6px rgba(70,50,150,.38);
+    transition:transform .35s cubic-bezier(.2,1.4,.4,1);}
+  .board .mail-envelope:hover .env-seal{transform:translate(-50%,-50%) scale(1.12);}
+  .env-seal svg{width:52%;height:52%;display:block;filter:drop-shadow(0 1px 1px rgba(70,50,150,.35));}
+  .board .mail-envelope .env-hint{position:absolute;left:0;right:0;bottom:-31px;z-index:5;text-align:center;
+    font-size:14px;letter-spacing:.2em;color:#8a83b5;font-family:"ZCOOL KuaiLe","Gaegu",sans-serif;}
+  @media (max-width:560px){
+    .board .mail-envelope{width:min(272px,84%);}
+    .env-seal{width:46px;height:46px;}
+    .env-letter{font-size:17px;}
+    .env-l{right:calc(50% + 27px);}
+    .env-r{left:calc(50% + 27px);}
+  }
+
   /* ===== 灯箱 ===== */
   .lightbox{position:fixed;inset:0;z-index:80;background:rgba(32,28,22,.95);display:none;
     align-items:center;justify-content:center;padding:20px;}
@@ -714,6 +752,12 @@
 
 <script>
 const ENTRIES = [
+ {
+  "date": "28日",
+  "month": "12月",
+  "time": "8:50",
+  "html": "        <p class=\"text\">您好！您有一封新的信件，请注意查收~</p>\n        <a class=\"mail-envelope\" href=\"letter1.html\" aria-label=\"打开信件\">\n          <span class=\"env-body\"><span class=\"env-front\"></span><span class=\"env-flap\"></span></span>\n          <span class=\"env-letter env-l\">T</span>\n          <span class=\"env-letter env-r\">U</span>\n          <span class=\"env-seal\">\n            <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M12 2.5c.62 5.3 2.7 7.38 8 8-5.3.62-7.38 2.7-8 8-.62-5.3-2.7-7.38-8-8 5.3-.62 7.38-2.7 8-8z\" fill=\"#ffffff\"/>\n            </svg>\n          </span>\n          <span class=\"env-hint text\">点击信封打开看看</span>\n        </a>"
+ },
  {
   "date": "28日",
   "month": "12月",
@@ -1129,6 +1173,9 @@ const koMap = {
   "一些杂七杂八的……": "이것저것 잡다한 것들……",
   "那个玻璃的反光，是有前情提要的哈哈哈哈，最开始我们在另一个地方对着玻璃拍了照，然后其中一个朋友说“我去我什么时候这么胖了”，一看照片确实她一个人顶我们两个人那么宽，都快把她拍成方形的了，然后她说自己看上去像海绵宝宝，我笑喷…………继续往前走着走着她说，不行，重新拍，然后就重新找了个地方排嘛，接着我就发现，哦原来这个玻璃不是平整的，是会变形的……": "그 유리 반사에는 전후 사정이 있어 ㅋㅋㅋㅋ 처음에 우리가 다른 곳에서 유리 앞에서 사진을 찍었는데, 친구 중 한 명이 “어? 나 언제 이렇게 뚱뚱해졌지?” 하더라고. 사진을 보니까 정말 걔 혼자가 우리 둘 합친 것만큼 넓어서 거의 네모나게 찍혔어. 그러더니 자기가 스폰지밥처럼 보인다고 해서 나 진짜 빵 터졌어………… 계속 앞으로 걷다가 걔가 아니, 다시 찍자고 해서 새로운 곳을 찾아서 다시 찍었거든. 그러다 깨달았어. 아, 이 유리는 평평한 게 아니라 변형이 되는구나……",
   "下午看的是个喜剧，叫演砸了，也很搞笑，一开始我兴致不高来着，后来发现还蛮有意思的，而且感觉这种演话剧的演员都好牛啊，要一下子背下来这么长的台词，我平时很少主动看这种，都是朋友喊我我才去哈哈": "오후에 본 건 코미디 연극인데 제목이 『演砸了』(망쳤어) 였어. 진짜 웃겼고, 처음에는 별로 흥미가 없었는데 나중에 꽤 재밌더라고. 그리고 이런 연극 배우들은 진짜 대단한 것 같아. 이렇게 긴 대사를 한 번에 다 외우다니. 나는 평소에 이런 거 잘 안 보는데, 친구가 부를 때만 따라가거든 ㅋㅋ",
+  "您好！您有一封新的信件，请注意查收~": "안녕하세요! 새로운 편지가 도착했어요, 확인해 주세요~",
+  "点击拆开信件": "편지를 열어보세요",
+  "点击信封打开看看": "봉투를 눌러 열어 보세요",
 };
 
 function whenText(e){
